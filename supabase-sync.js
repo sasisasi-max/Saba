@@ -89,22 +89,49 @@ function accountModal(message = "") {
         options: { data: { full_name: f.get("name"), phone: f.get("phone") } } });
       if (r.error) { toast(r.error.message); return; }
       if (!r.data.session) { toast("Check your email to confirm your account, then sign in."); return; }
-      closeModal(); await loadAll(); toast("Welcome to SABA");
+      await tgGate(); closeModal(); await loadAll(); toast("Welcome to SABA");
     };
     $("signinBtn").onclick = async () => {
       const f = new FormData($("authForm"));
       const r = await sb.auth.signInWithPassword({ email: f.get("email"), password: f.get("password") });
       if (r.error) { toast(r.error.message); return; }
-      closeModal(); await loadAll(); toast("Signed in");
+      await tgGate(); closeModal(); await loadAll(); toast("Signed in");
     };
   }
 }
 
+/* Telegram verification gate */
+async function tgGate() {
+  try {
+    const me = await sb.auth.getUser();
+    if (!me.data || !me.data.user) return false;
+    const r = await sb.from("tg_verify").select("verified_at").maybeSingle();
+    if (r.data && r.data.verified_at) return true;
+    const st = await sb.rpc("tg_start");
+    if (st.error || !st.data) { toast(st.error ? st.error.message : "Could not start verification."); return false; }
+    const url = "https://t.me/sasisaba_bot?start=" + st.data;
+    return await new Promise(function (res) {
+      const box = document.createElement("div");
+      box.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
+      box.innerHTML = "<div style=\"background:#fff;color:#111;border-radius:14px;padding:24px;max-width:340px;text-align:center;font:16px system-ui\"><h3 style=\"margin:0 0 8px\">Verify with Telegram</h3><p style=\"margin:0 0 16px\">Open the bot and press Start to confirm your account.</p><a href=\"" + url + "\" target=\"_blank\" style=\"display:block;padding:12px;background:#229ED9;color:#fff;border-radius:8px;text-decoration:none\">Open Telegram bot</a><p style=\"margin:14px 0 6px;font-size:13px;opacity:.7\">Waiting for verification...</p><button type=\"button\" id=\"tgLater\" style=\"background:none;border:0;color:#555;text-decoration:underline;font-size:13px\">Later</button></div>";
+      document.body.appendChild(box);
+      const done = function (ok) { clearInterval(t); box.remove(); res(ok); };
+      const t = setInterval(async function () {
+        const v = await sb.from("tg_verify").select("verified_at").maybeSingle();
+        if (v.data && v.data.verified_at) { toast("Telegram verified"); done(true); }
+      }, 3000);
+      box.querySelector("#tgLater").onclick = function () { done(false); };
+    });
+  } catch (e) { return false; }
+}
+
 /* seller: create listing (up to 4 photos), then pay */
+
 async function submitListing(e) {
   e.preventDefault();
   if (!user) { accountModal("Create an account or sign in to sell."); return; }
   if (!user.phone) { accountModal("Add your phone number to start selling."); return; }
+  if (!(await tgGate())) { toast("Verify with Telegram to sell."); return; }
   const f = new FormData(e.target), files = f.getAll("photos").filter(x => x && x.size);
   if (!files.length || files.length > 4) { toast("Upload 1 to 4 photos."); return; }
   try {
