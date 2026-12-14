@@ -71,6 +71,24 @@ function show(w) { $("#login").hidden = w !== "login"; $("#app").hidden = w !== 
 const card = h => `<div class="card">${h}</div>`;
 const empty = t => `<p class="mute">${t}</p>`;
 
+async function tgOk() {
+  const r = await sb.from("tg_verify").select("verified_at").maybeSingle();
+  if (r.data && r.data.verified_at) return true;
+  const st = await sb.rpc("tg_start");
+  if (st.error || !st.data) { msg(st.error ? st.error.message : "Could not start verification.", true); return false; }
+  const url = "https://t.me/sasisaba_bot?start=" + st.data;
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;inset:0;background:#fff;color:#111;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:16px system-ui;text-align:center;padding:24px";
+  box.innerHTML = "<p>Verify with Telegram to continue.</p><a href=\"" + url + "\" target=\"_blank\" style=\"padding:12px 20px;background:#229ED9;color:#fff;border-radius:8px;text-decoration:none\">Open Telegram bot</a><p>Waiting for verification...</p>";
+  document.body.appendChild(box);
+  return new Promise(function (res) {
+    const t = setInterval(async function () {
+      const v = await sb.from("tg_verify").select("verified_at").maybeSingle();
+      if (v.data && v.data.verified_at) { clearInterval(t); box.remove(); res(true); }
+    }, 3000);
+  });
+}
+
 async function boot() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return show("login");
@@ -79,6 +97,7 @@ async function boot() {
     await sb.auth.signOut(); show("login");
     return msg("This account is not an admin.", true);
   }
+  if (!(await tgOk())) return;
   show("app"); load();
 }
 
