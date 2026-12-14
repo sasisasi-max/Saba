@@ -1,0 +1,1 @@
+{"name":"saba","version":"1.0.0","private":true,"scripts":{"push:schema":"node push-schema.js","push:github":"./push-to-github.sh"},"dependencies":{"pg":"^8.11.3"}}

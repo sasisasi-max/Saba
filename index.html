@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6f354b"><meta name="description" content="SABA — a luxury women's marketplace for fashion, beauty and lifestyle.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/saba-mark.svg" type="image/svg+xml">
+<title>SABA | The Women's Edit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#71364d;--wine2:#8d4a62;--rose:#c47c91;--blush:#f5e5e9;--pale:#fbf4f2;--lav:#eee9f3;--gold:#b99762;--ink:#30242b;--muted:#857780;--line:#eadde1;--white:#fff;--shadow:0 14px 40px #633b4a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffdfa;color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.promo{background:var(--wine);color:#fff;text-align:center;padding:9px 12px;font-size:10px;letter-spacing:.17em}.header{background:#fffdfa;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}.headrow{max-width:1440px;margin:auto;padding:17px 5%;display:grid;grid-template-columns:1fr minmax(190px,460px) 1fr;align-items:center;gap:25px}.logo{font: bold 35px Georgia,serif;letter-spacing:.2em;color:var(--wine)}.sublogo{font-size:8px;letter-spacing:.26em;color:var(--gold);margin-top:3px}.search{display:flex;border:1px solid var(--line);border-radius:30px;padding:11px 16px;gap:8px;background:white}.search input{border:0;outline:0;width:100%;background:transparent;font-size:13px}.head-actions{display:flex;justify-content:flex-end;gap:15px}.plain{border:0;background:transparent;color:var(--wine);font-size:12px}.nav{display:flex;justify-content:center;gap:30px;padding:0 10px 14px;flex-wrap:wrap}.nav a{border:0;background:none;color:#654d59;text-transform:uppercase;letter-spacing:.13em;font-size:10px}.nav a:hover,.nav a.active{color:var(--rose)}.hero{max-width:1440px;margin:26px auto 0;width:92%;min-height:490px;border-radius:4px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(115deg,#f5e4e8,#e8dfe9)}.hero-copy{padding:clamp(35px,7vw,95px);display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.25em;font-weight:700}.hero h1{font:clamp(42px,5.5vw,74px)/.99 Georgia,serif;color:var(--wine);font-weight:400;margin:18px 0}.hero p{max-width:390px;color:#745f69;line-height:1.8;font-size:14px}.hero-photo{background:linear-gradient(#3b253018,#3b253018),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1300&q=85') center/cover;min-height:400px}.btn{border:1px solid var(--wine);background:var(--wine);color:#fff;padding:14px 22px;text-transform:uppercase;letter-spacing:.14em;font-size:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{background:var(--wine2)}.btn.light{background:transparent;color:var(--wine)}.btn.gold{background:var(--gold);border-color:var(--gold)}.section{max-width:1320px;width:90%;margin:68px auto}.sect-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.sect-head h2{font:36px Georgia,serif;color:var(--wine);font-weight:400;margin:0}.sect-head p{font-size:12px;color:var(--muted);margin:8px 0 0}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}.category{padding:0;border:0;background:none;text-align:center;color:var(--wine)}.category img{width:100%;height:170px;object-fit:cover;display:block;margin-bottom:13px;filter:saturate(.86)}.category span{font:19px Georgia,serif}.category:hover img{filter:saturate(1.1)}.editorial{display:grid;grid-template-columns:1fr 1fr;gap:18px}.editorial-card{min-height:260px;padding:38px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#27182199,transparent 70%),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=80') center/cover;color:white}.editorial-card:nth-child(2){background-image:linear-gradient(0deg,#27182199,transparent 70%),url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=80')}.editorial-card h3{font:32px Georgia,serif;margin:7px 0}.editorial-card p{font-size:12px}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.toolbar input,.toolbar select,.field{border:1px solid var(--line);background:white;padding:11px 12px;border-radius:2px;color:var(--ink);font-size:12px}.toolbar select{min-width:140px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 17px}.product{position:relative;background:#fff;border:1px solid #f1e8eb}.product-photo{position:relative;background:var(--pale)}.product-photo img{width:100%;height:285px;object-fit:cover;display:block}.heart{position:absolute;right:12px;top:12px;border:0;background:#fffE;border-radius:50%;height:35px;width:35px;color:var(--wine);font-size:20px}.tag{position:absolute;left:10px;top:10px;background:#fff;color:var(--wine);padding:6px 8px;font-size:8px;letter-spacing:.13em}.pinfo{padding:13px 14px 15px}.pinfo small{color:var(--rose);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.pinfo h3{font:18px Georgia,serif;color:var(--wine);margin:7px 0}.price{font-size:13px;font-weight:700}.old{font-size:11px;color:#a99ba2;text-decoration:line-through;margin-left:7px}.pinfo .btn{width:100%;margin-top:12px;padding:11px}.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}.trust{background:var(--pale);padding:35px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}.trust strong{display:block;font:19px Georgia,serif;color:var(--wine);margin:8px}.trust span{font-size:11px;color:var(--muted)}.newsletter{background:var(--blush);padding:55px 5%;text-align:center}.newsletter h2{font:34px Georgia,serif;color:var(--wine);font-weight:400}.newsletter form{display:flex;max-width:440px;margin:20px auto 0}.newsletter input{flex:1;min-width:0;border:1px solid #e5cbd3;padding:13px;background:white}.footer{background:#30232b;color:#f9edf2;padding:48px 6%;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:25px}.footer h3{font:20px Georgia,serif;font-weight:400}.footer p,.footer a{display:block;color:#d9cbd1;font-size:11px;line-height:2.1}.footer .logo{color:white}.overlay{position:fixed;inset:0;background:#1e111b80;z-index:30;display:none}.overlay.show{display:block}.drawer{position:fixed;right:0;top:0;bottom:0;width:min(470px,100%);background:#fffdfa;z-index:31;padding:25px;overflow:auto;transform:translateX(105%);transition:.25s}.drawer.show{transform:none}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.drawer h2{font:28px Georgia,serif;color:var(--wine);font-weight:400}.x{border:0;background:none;font-size:25px;color:var(--wine)}.cartline{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}.cartline img{width:76px;height:88px;object-fit:cover}.cartline div{flex:1}.cartline strong{font:16px Georgia,serif;color:var(--wine)}.qty{display:flex;align-items:center;gap:9px;margin-top:9px;font-size:12px}.qty button{border:1px solid var(--line);background:white;padding:3px 9px}.total{display:flex;justify-content:space-between;font-weight:bold;margin:20px 0}.smallnote{font-size:11px;color:var(--muted);line-height:1.6}.modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px;background:#1e111b80}.modal.show{display:flex}.modal-card{background:#fffdfa;width:min(680px,100%);max-height:90vh;overflow:auto;padding:28px;box-shadow:var(--shadow)}.modal-card h2{font:30px Georgia,serif;color:var(--wine);font-weight:400;margin:0 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .wide{grid-column:1/-1}.field{width:100%;margin:5px 0 12px}.label{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.product-detail{display:grid;grid-template-columns:1fr 1fr;gap:22px}.product-detail img{width:100%;height:360px;object-fit:cover}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;background:var(--wine);color:white;padding:12px 20px;font-size:12px;display:none}.dashboard{display:none;background:#fff;padding:22px;border:1px solid var(--line);margin:20px auto;max-width:1320px;width:90%}.dashboard.show{display:block}.dashnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.dashnav button{border:1px solid var(--line);background:white;padding:9px 12px;color:var(--wine);font-size:11px}.dashcontent{font-size:13px}.dashrow{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.status{font-size:10px;color:var(--wine);background:var(--blush);padding:5px 8px}
+@media(max-width:900px){.headrow{grid-template-columns:1fr auto}.search{grid-column:1/-1;grid-row:2}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.product-photo img{height:245px}.trust{grid-template-columns:repeat(2,1fr)}.footer{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.hero-photo{min-height:330px}.hero-copy{padding:55px}.nav{gap:17px}}
+@media(max-width:520px){.promo{font-size:8px}.headrow{padding:13px 4%;gap:12px}.logo{font-size:29px}.head-actions{gap:8px}.plain{font-size:10px}.nav{gap:12px;padding-bottom:12px}.nav a{font-size:9px}.hero{width:94%;margin-top:12px}.hero-copy{padding:35px 25px}.hero h1{font-size:46px}.hero-photo{min-height:250px}.section{width:94%;margin:45px auto}.sect-head{align-items:start;flex-direction:column}.sect-head h2{font-size:30px}.categories{gap:9px}.category img{height:112px}.category span{font-size:15px}.products{gap:10px}.product-photo img{height:190px}.pinfo{padding:10px}.pinfo h3{font-size:15px}.pinfo .btn{font-size:9px;padding:9px 5px}.editorial{grid-template-columns:1fr}.editorial-card{min-height:220px}.footer{grid-template-columns:1fr 1fr;padding:35px 5%}.formgrid,.product-detail{grid-template-columns:1fr}.product-detail img{height:260px}.trust{padding:25px 4%}.newsletter{padding:40px 5%}}
+
+/* SABA v3 additions */
+:root{--page:#fffdfa;--surface:#fff;--text:var(--ink);--panel:#fff;--fieldbg:#fff}
+body{background:var(--page);color:var(--text)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 24px}
+.plan-card{border:1px solid var(--line);padding:17px;background:var(--pale)}
+.plan-card h2{font:25px Georgia,serif;color:var(--wine);margin:8px 0}
+.plan-card p{font-size:11px;line-height:1.6;color:var(--muted);min-height:48px}
+.plan-card.featured{border-color:var(--gold);background:#f8f0e4}
+body.dark{--page:#171217;--surface:#241d24;--text:#f6edf1;--panel:#241d24;--line:#493943;--pale:#2b222b;--muted:#c1aeb8;--ink:#f6edf1;background:var(--page);color:var(--text)}
+body.dark .header,body.dark .headrow,body.dark .drawer,body.dark .modal-card,body.dark .dashboard,body.dark .product,body.dark .search,body.dark .toolbar select,body.dark .field,body.dark .newsletter input{background:var(--surface);color:var(--text)}
+body.dark .nav,body.dark .pinfo,body.dark .cartline{color:var(--text)}
+body.dark .nav button,body.dark .plain,body.dark .pinfo h3,body.dark .sect-head h2,body.dark .drawer h2,body.dark .modal-card h2,body.dark .plan-card h2{color:#f0c5d1}
+body.dark .plan-card,body.dark .plan-card.featured{background:#302630}
+body.dark .trust{background:#241d24}
+body.dark .newsletter{background:#332630}
+body.dark .hero{background:linear-gradient(115deg,#3a2933,#302a39)}
+body.dark .hero h1{color:#f4d5df}body.dark .hero p{color:#e0cbd4}
+body.dark .product{border-color:var(--line)}body.dark .toolbar input,body.dark .toolbar select{border-color:var(--line)}
+@media(max-width:650px){.plan-grid{grid-template-columns:1fr}.head-actions{flex-wrap:wrap;align-items:center}.head-actions select{max-width:82px}.headrow{grid-template-columns:1fr auto}.nav{overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap;white-space:nowrap;padding:0 12px 12px}.nav a{flex:none}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.category img{height:100px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-photo img{height:178px}.pinfo h3{font-size:14px}.pinfo .btn{font-size:8px}.sect-head h2{font-size:28px}.hero h1{font-size:43px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.drawer{padding:18px}.dashboard{width:94%;padding:15px}}
+
+/* SABA v4 — readability + professional polish */
+:root{--muted:#665761;--line:#e2d3d9;--ink:#2a1d25;--goldtxt:#85632f;--shadow:0 10px 30px rgba(60,30,45,.12);--serif:'Playfair Display',Georgia,serif;--sans:'Inter',-apple-system,'Segoe UI',Arial,sans-serif}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.logo,.hero h1,.sect-head h2,.editorial-card h3,.category span,.pinfo h3,.trust strong,.newsletter h2,.footer h3,.drawer h2,.modal-card h2,.plan-card h2,.cartline strong{font-family:var(--serif);font-weight:500}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.promo{font-size:12px;font-weight:600;letter-spacing:.12em;padding:10px 12px}
+.header{box-shadow:0 6px 22px rgba(60,30,45,.06)}
+.sublogo{font-size:10px;font-weight:600;color:var(--goldtxt)}
+.search{border-color:#d3c0c8;border-radius:40px}.search input{font-size:14px}
+.plain{font-size:13px;font-weight:600}
+.nav{gap:28px}.nav a{font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.1em;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.active{color:var(--wine);border-bottom-color:var(--wine)}
+.eyebrow{font-size:11px;color:var(--goldtxt);letter-spacing:.2em}
+.hero{border-radius:12px;box-shadow:var(--shadow)}
+.hero h1{font-weight:600;color:#5c2740}.hero p{font-size:17px;color:#4f3d47;max-width:440px}
+.btn{font-size:12px;font-weight:600;padding:15px 28px;border-radius:4px;transition:background .2s,box-shadow .2s}
+.btn:hover{box-shadow:0 6px 16px rgba(113,54,77,.28)}
+.btn.light{border-width:1.5px}
+.sect-head h2{font-size:clamp(28px,3.4vw,40px);color:#5c2740}.sect-head p{font-size:15px;color:var(--muted)}
+.category img{border-radius:8px}.category span{font-size:20px}
+.editorial-card{position:relative;isolation:isolate;border-radius:10px;overflow:hidden}
+.editorial-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(30,12,22,.82),rgba(30,12,22,.2) 78%)}
+.editorial-card .eyebrow{color:#f3dcab}.editorial-card p{font-size:15px;color:#fff}
+.editorial-card .btn.light{background:#fff;color:var(--wine);border-color:#fff;align-self:flex-start}
+.toolbar input,.toolbar select,.field{font-size:14px;border-color:#d3c0c8;border-radius:6px;padding:12px 14px}
+.product{border-radius:10px;overflow:hidden;border-color:var(--line);transition:box-shadow .2s,transform .2s}
+.product:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.tag{font-size:10px;font-weight:700;border-radius:2px;color:var(--wine)}
+.pinfo small{font-size:11px;font-weight:600;color:var(--wine2)}
+.pinfo h3{font-size:19px;line-height:1.3}.price{font-size:16px;color:var(--ink)}
+.trust strong{font-size:21px}.trust span{font-size:14px}
+.newsletter p{font-size:16px;color:#4f3d47}.newsletter input{font-size:14px}
+.footer h3{font-size:22px;color:#fff}.footer p,.footer a{font-size:14px;color:#eadfe4;line-height:2.2}.footer a:hover{color:#fff;text-decoration:underline}
+.label{font-size:12px;font-weight:600;color:var(--muted)}.smallnote{font-size:13px;color:var(--muted)}
+.modal-card{border-radius:12px}.dashcontent,.dashrow,.qty{font-size:14px}.status{font-size:11px;font-weight:600}
+.toast{font-size:14px;border-radius:6px;box-shadow:var(--shadow)}
+/* dark mode contrast fixes */
+body.dark{--goldtxt:#e0c18a}
+body.dark :focus-visible{outline-color:#f0c5d1}
+body.dark .nav a{color:#efe1e7}body.dark .nav a:hover,body.dark .nav a.active{color:#f0c5d1;border-bottom-color:#f0c5d1}
+body.dark .header .logo,body.dark .category span,body.dark .trust strong,body.dark .newsletter h2,body.dark .cartline strong{color:#f0c5d1}
+body.dark .hero h1{color:#f6dde6}body.dark .hero p,body.dark .newsletter p{color:#e8d6de}
+body.dark .btn.light{color:#f0c5d1;border-color:#f0c5d1}
+body.dark .editorial-card .btn.light{background:#fff;color:#71364d;border-color:#fff}
+body.dark .pinfo small{color:#e8aebf}body.dark .tag{background:#241d24;color:#f0c5d1}
+body.dark .sect-head h2{color:#f0c5d1}
+@media(max-width:650px){.promo{font-size:10px}.nav a{font-size:11px}.pinfo h3{font-size:16px}.pinfo .btn{font-size:11px;padding:11px 6px}.category span{font-size:15px}.hero p{font-size:15px}.btn{padding:14px 20px}.footer p,.footer a{font-size:13px}}
+
+/* search text not black */
+.search{color:#71364d}.search input{color:#71364d;font-weight:500}
+.search input::placeholder{color:#a0687f;opacity:1}
+body.dark .search,body.dark .search input{color:#f0c5d1}
+body.dark .search input::placeholder{color:#c9a3b3}
+
+/* SABA v5 - mobile and touch (design unchanged) */
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}body.lock{overflow:hidden}
+.btn,.plain,.dashnav button,.qty button,.x,.heart,.category{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,.plain,.dashnav button,.x{min-height:44px}.heart{min-width:44px;min-height:44px}
+.toast{bottom:calc(20px + env(safe-area-inset-bottom));max-width:92vw;text-align:center}
+.drawer{padding-bottom:calc(25px + env(safe-area-inset-bottom))}
+@media(hover:none){.product:hover{transform:none}}
+@media(max-width:650px){input,select,textarea,.field,.search input{font-size:16px!important}.dashnav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.dashnav button{flex:none}.dashrow{flex-direction:column;align-items:stretch}.modal{padding:8px}.modal-card{padding:20px;max-height:94vh}.product-detail{grid-template-columns:1fr}.newsletter form{flex-direction:column;gap:8px}.hero-copy .btn{width:100%}.sect-head .toolbar{width:100%}.toolbar select{flex:1;min-width:0}.footer a{padding:4px 0}.nav{-webkit-overflow-scrolling:touch}}
+</style>
+</head>
+<body>
+<div class="promo">COMPLIMENTARY DELIVERY ON SELECT ORDERS · DISCOVER YOUR SABA</div>
+<header class="header">
+ <div class="headrow">
+  <a href="#" aria-label="SABA home"><div class="logo">SABA</div><div class="sublogo">THE WOMEN'S EDIT</div></a>
+  <label class="search">⌕ <input id="search" placeholder="Search fashion, beauty, accessories..." aria-label="Search SABA"></label>
+  <div class="head-actions"><select id="language" class="plain" aria-label="Language"><option value="am">አማርኛ</option><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="ti">ትግርኛ</option><option value="so">Soomaali</option></select><button class="plain" id="themeBtn" aria-label="Toggle dark mode">☾</button><button class="plain" id="accountBtn">Account</button><button class="plain" id="wishBtn">♡ <span id="wishCount">0</span></button><button class="plain" id="cartBtn">Bag <span id="cartCount">0</span></button></div>
+ </div>
+ <nav class="nav" id="nav">
+<a href="#shop" data-key="discover" data-cat="All">Discover</a><a href="#shop" data-key="fashion" data-cat="Fashion">Fashion</a><a href="#shop" data-key="traditional" data-cat="Traditional">Traditional Cloth</a><a href="#shop" data-key="beauty" data-cat="Beauty">Beauty</a><a href="#shop" data-key="bags" data-cat="Bags">Bags</a><a href="#shop" data-key="jewelry" data-cat="Jewelry">Jewelry</a><a href="#shop" data-key="intimates" data-cat="Intimates">Intimates</a><a href="#shop" data-key="hair" data-cat="Hair">Human Hair</a><a href="#shop" data-key="wellness" data-cat="Wellness">Wellness</a><a href="#shop" data-key="salon" data-cat="Salon">Salon</a><a href="#shop" data-key="lifestyle" data-cat="Lifestyle">Lifestyle</a>
+</nav>
+</header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">A WORLD OF HER OWN · የሴቶች ዓለም</div><h1>Elegance in<br>every detail.</h1><p>Discover a considered collection of fashion, beauty and everyday luxuries — curated to celebrate every version of you.</p><button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Explore the collection</button></div><div class="hero-photo" role="img" aria-label="Women's fashion campaign"></div></section>
+<section class="section"><div class="sect-head"><div><h2>Discover your edit</h2><p>Thoughtful finds for every mood, moment and ritual.</p></div></div><div class="categories">
+<button class="category" data-cat="Fashion"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=80"><span>Fashion</span></button>
+<button class="category" data-cat="Traditional"><img src="assets/traditional-cloth.svg" alt="Traditional cloth"><span>Traditional Cloth</span></button>
+<button class="category" data-cat="Beauty"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80"><span>Beauty</span></button>
+<button class="category" data-cat="Bags"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80"><span>Bags</span></button>
+<button class="category" data-cat="Jewelry"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=500&q=80"><span>Jewelry</span></button>
+<button class="category" data-cat="Intimates"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=500&q=80"><span>Intimates</span></button>
+<button class="category" data-cat="Hair"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=80"><span>Human Hair</span></button>
+<button class="category" data-cat="Wellness"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80"><span>Wellness</span></button>
+<button class="category" data-cat="Salon"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=500&q=80" alt="Salon"><span>Salon</span></button>
+</div></section>
+<section class="section editorial"><div class="editorial-card"><div class="eyebrow">THE STYLE JOURNAL</div><h3>Dress like you mean it.</h3><p>Pieces that make the everyday feel extraordinary.</p><button class="btn light" onclick="setCategory('Fashion')">Shop fashion</button></div><div class="editorial-card"><div class="eyebrow">YOUR DAILY RITUAL</div><h3>A little glow goes a long way.</h3><p>Beauty essentials for your own kind of radiance.</p><button class="btn light" onclick="setCategory('Beauty')">Shop beauty</button></div></section>
+<section class="section" id="salons"><div class="sect-head"><div><h2>Salons</h2><p>Hair, makeup, nails and spa services from trusted salons.</p></div><button class="btn light" data-cat="Salon">View all salons</button></div><div class="products" id="salonProducts"></div></section>
+<section class="section" id="shop"><div class="sect-head"><div><h2 id="heading">The SABA collection</h2><p>Beautiful finds, selected with intention.</p></div><div class="toolbar"><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><select id="filter"><option value="All">All categories</option><option value="Fashion">Fashion</option><option value="Traditional">Traditional Cloth</option><option value="Beauty">Beauty</option><option value="Bags">Bags</option><option value="Jewelry">Jewelry</option><option value="Intimates">Intimates</option><option value="Hair">Hair</option><option value="Wellness">Wellness</option><option value="Salon">Salon</option><option value="Lifestyle">Lifestyle</option></select></div></div><div class="products" id="products"></div></section>
+<section class="trust"><div>✧<strong>Curated with care</strong><span>Thoughtful style and everyday essentials</span></div><div>◇<strong>Secure shopping</strong><span>Secure checkout integration planned</span></div><div>♡<strong>Here for you</strong><span>Customer care and order support</span></div><div>✦<strong>Made for her</strong><span>A marketplace celebrating women</span></div></section>
+</main>
+<section class="newsletter"><div class="eyebrow">THE SABA LETTER</div><h2>A beautiful note, now and then.</h2><p>Be first to discover new arrivals, edits and exclusive offers.</p><form id="newsletter"><input type="email" required placeholder="Your email address"><button class="btn">Join us</button></form></section>
+<footer class="footer"><div><div class="logo">SABA</div><div class="sublogo">THE WOMEN'S EDIT</div><p>A considered destination for fashion, beauty and lifestyle. Made to celebrate her, in every season.</p></div><div><h3>Discover</h3><a href="#shop" data-cat="Fashion">Fashion</a><a href="#shop" data-cat="Beauty">Beauty</a><a href="#shop" data-cat="Bags">Bags & accessories</a><a href="#shop" data-cat="Jewelry">Jewelry</a><a href="#shop" data-cat="Wellness">Wellness</a><a href="#shop" data-cat="Salon">Salons</a></div><div><h3>Customer care</h3><a href="#page-delivery">Delivery & returns</a><a href="#page-tracking">Order tracking</a><a href="#page-contact">Contact SABA</a><a href="#page-faq">FAQs</a></div><div><h3>About SABA</h3><a href="#page-story">Our story</a><a href="#sell">Sell with SABA</a><a href="#page-privacy">Privacy policy</a><a href="#page-terms">Terms & conditions</a></div></footer>
+
+<div class="overlay" id="overlay"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>Your shopping bag</h2><button class="x" id="closeDrawer">×</button></div><div id="cartLines"></div><div id="cartFoot"></div></aside>
+<div class="modal" id="modal"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modalTitle">Welcome to SABA</h2><button class="x" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<section class="dashboard" id="dashboard"><div class="sect-head"><div><h2>My SABA workspace</h2><p>Demo seller and administrator tools. Changes are stored only in this browser.</p></div><button class="plain" id="hideDash">Close ×</button></div><div class="dashnav"><button data-panel="orders">Orders</button><button data-panel="sell">Add a product</button><button data-panel="myproducts">My products</button><button data-panel="pending">Admin: Pending payments</button><button data-panel="approved">Approved listings</button><button data-panel="rejected">Rejected payments</button><button data-panel="sellers">Seller accounts</button><button data-panel="reports">Reports</button><button data-panel="suspicious">Suspicious listings</button></div><div class="dashcontent" id="dashcontent"></div></section>
+<div class="toast" id="toast"></div>
+<script>
+const seed=[
+[1,"Rose Satin Midi Dress","Fashion",2450,"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80","BESTSELLER"],
+[2,"Everyday Glow Skincare Set","Beauty",1850,"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80","THE GLOW EDIT"],
+[3,"Classic Mini Shoulder Bag","Bags",3200,"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80","NEW"],
+[4,"Golden Layered Necklace","Jewelry",980,"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80",""],
+[5,"Soft Lounge Set","Intimates",2100,"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80",""],
+[6,"Daily Essentials Makeup Kit","Beauty",1450,"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80",""],
+[7,"Minimal Gold Hoop Earrings","Jewelry",650,"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",""],
+[8,"Self-care Spa Gift Box","Wellness",1750,"https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80",""],
+[9,"Soft Neutral Home Candle","Lifestyle",520,"https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80",""],
+[10,"Weekend Crossbody Bag","Bags",2750,"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80",""],
+[11,"Floral Everyday Blouse","Fashion",1650,"https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=700&q=80",""],
+[12,"Hydrating Face Cream","Beauty",890,"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80",""],
+[13,"Brazilian Body Wave Bundles","Hair",6800,"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80","HAIR EDIT"],
+[14,"Silky Straight Human Hair Wig","Hair",9200,"https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80","NEW"],
+[15,"Everyday Denim Jacket","Fashion",2850,"https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=700&q=80",""],
+[16,"Classic Black Heels","Fashion",2300,"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80",""],
+[17,"Rose Gold Watch","Jewelry",1950,"https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80",""],
+[18,"Vanilla Eau de Parfum","Beauty",1600,"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80",""],
+[19,"Satin Sleepwear Set","Intimates",1850,"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",""],
+[20,"Pilates & Wellness Mat","Wellness",1350,"https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80",""],
+[21,"Elegant Home Diffuser","Lifestyle",750,"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80",""],
+[22,"Hair Styling & Braiding Session","Salon",1200,"https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80","SALON"],
+[23,"Bridal Makeup & Hair Package","Salon",4500,"https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=80","BOOK NOW"],
+[24,"Manicure & Pedicure Spa Visit","Salon",900,"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80",""]
+].map(a=>({id:a[0],name:a[1],cat:a[2],price:a[3],img:a[4],tag:a[5],seller:"SABA Edit",status:"approved",desc:"A considered SABA selection. Product details, ingredients, sizing and availability should be confirmed by the seller before purchase."}));
+let products=JSON.parse(localStorage.getItem("sabaProducts")||"null")||seed;
+let cart=JSON.parse(localStorage.getItem("sabaCart")||"[]"),wish=JSON.parse(localStorage.getItem("sabaWish")||"[]"),orders=JSON.parse(localStorage.getItem("sabaOrders")||"[]"),user=JSON.parse(localStorage.getItem("sabaUser")||"null");
+let activeCat="All",onlyWish=false,detailId=null;
+let payments=JSON.parse(localStorage.getItem("sabaPayments")||"[]"),reports=JSON.parse(localStorage.getItem("sabaReports")||"[]"),accounts=JSON.parse(localStorage.getItem("sabaAccounts")||"[]");
+let sellerPlan=JSON.parse(localStorage.getItem("sabaSellerPlan")||"null");
+const welcomeLimit=10;
+function planSave(){localStorage.setItem("sabaSellerPlan",JSON.stringify(sellerPlan));}
+function expireSellerListings(){
+ if(!sellerPlan||!sellerPlan.expiresAt)return;
+ if(Date.now()>sellerPlan.expiresAt){
+   products=products.map(p=>p.seller!=="SABA Edit"&&p.status!=="rejected"?{...p,status:"rejected"}:p);
+   sellerPlan.status="expired";save();planSave();
+ }
+}
+function activatePlan(kind){
+ const now=Date.now();
+ if(kind==="welcome"){
+   if(sellerPlan?.welcomeUsed){toast("Welcome offer already used for this seller.");return;}
+   sellerPlan={type:"welcome",postsLeft:10,welcomeUsed:true,status:"active",expiresAt:null};
+ }else if(kind==="pack"){
+   if(sellerPlan?.type==="pack"&&sellerPlan.status==="active")sellerPlan.postsLeft+=10;
+   else sellerPlan={type:"pack",postsLeft:10,welcomeUsed:sellerPlan?.welcomeUsed||false,status:"active",expiresAt:now+365*86400000};
+ }else{
+   sellerPlan={type:"monthly",postsLeft:null,welcomeUsed:sellerPlan?.welcomeUsed||false,status:"active",expiresAt:now+30*86400000};
+ }
+ planSave();renderPlanStatus();toast("Demo plan activated. Payment integration is required for real activation.");
+}
+function renderPlanStatus(){
+ const el=$("planStatus");if(!el)return;
+ expireSellerListings();
+ if(!sellerPlan){el.textContent="Current plan: no active plan. Activate the 10-post welcome offer to begin.";return;}
+ const expiry=sellerPlan.expiresAt?new Date(sellerPlan.expiresAt).toLocaleDateString():"No expiry for welcome posts";
+ el.textContent=sellerPlan.status==="expired"?"Plan expired. Your seller listings have been automatically rejected/unpublished. Renew a plan to post again.":`Current plan: ${sellerPlan.type==="monthly"?"ETB 1,999 monthly — unlimited posts":sellerPlan.type==="pack"?"ETB 200 — post pack":"Welcome offer — 10 free posts"} · ${sellerPlan.type==="monthly"?"Expires "+expiry:sellerPlan.postsLeft+" posts remaining"}`;
+}
+const translations={
+ am:{discover:"ዋና ገጽ",fashion:"ፋሽን",beauty:"ውበት",bags:"ቦርሳዎች",jewelry:"ጌጣጌጥ",intimates:"የውስጥ ልብስ",hair:"የሰው ፀጉር",wellness:"ጤናና ደህንነት",lifestyle:"የአኗኗር ዘይቤ",heading:"የ SABA ምርቶች",search:"ፋሽን፣ ውበት እና መለዋወጫ ይፈልጉ"},
+ en:{discover:"Discover",fashion:"Fashion",beauty:"Beauty",bags:"Bags",jewelry:"Jewelry",intimates:"Intimates",hair:"Human Hair",wellness:"Wellness",lifestyle:"Lifestyle",heading:"The SABA collection",search:"Search fashion, beauty, accessories..."},
+ om:{discover:"Bani",fashion:"Faashinii",beauty:"Miidhagina",bags:"Boorsaa",jewelry:"Faaya",intimates:"Uffata keessaa",hair:"Rifeensa namaa",wellness:"Fayyaa",lifestyle:"Jireenya",heading:"Kuusaa SABA",search:"Faashinii, miidhagina fi meeshaalee barbaadi"},
+ ti:{discover:"መበገሲ",fashion:"ፋሽን",beauty:"ጽባቐ",bags:"ቦርሳ",jewelry:"ጌጣጌጥ",intimates:"ናይ ውሽጢ ክዳን",hair:"ናይ ሰብ ጸጉሪ",wellness:"ጥዕና",lifestyle:"ኣነባብራ",heading:"ናይ SABA ምርታት",search:"ፋሽንን ጽባቐን ድለ"},
+ so:{discover:"Soo hel",fashion:"Moodo",beauty:"Qurux",bags:"Boorsooyin",jewelry:"Dahab",intimates:"Dharka hoose",hair:"Timo dabiici ah",wellness:"Caafimaad",lifestyle:"Hab nololeed",heading:"Alaabta SABA",search:"Raadi moodo, qurux iyo agab"}
+};
+const D={};`COMPLIMENTARY DELIVERY ON SELECT ORDERS · DISCOVER YOUR SABA|ለተመረጡ ትዕዛዞች ነጻ ማድረስ · ሳባዎን ያግኙ|GEEJJIBA BILISAA ARGAMA FILATAMOO IRRATTI · SABA KEE ARGADHU|ኣብ ዝተመርጹ ትእዛዛት ነጻ ምብጽሓይ · ሳባኻ ርከብ|GAARSIIN BILAASH AH DALABYADA LA XUSHAY · HEL SABA
+THE WOMEN'S EDIT|የሴቶች ምርጫ|FILANNOO DHALA DUBARTII|ምርጫ ደቂ ኣንስትዮ|DOORASHADA HAWEENKA
+Discover|ዋና ገጽ|Bani|መበገሲ|Soo hel
+Fashion|ፋሽን|Faashinii|ፋሽን|Moodo
+Beauty|ውበት|Miidhagina|ጽባቐ|Qurux
+Bags|ቦርሳዎች|Boorsaa|ቦርሳ|Boorsooyin
+Jewelry|ጌጣጌጥ|Faaya|ጌጣጌጥ|Dahab
+Intimates|የውስጥ ልብስ|Uffata keessaa|ናይ ውሽጢ ክዳን|Dharka hoose
+Human Hair|የሰው ፀጉር|Rifeensa namaa|ናይ ሰብ ጸጉሪ|Timo dabiici ah
+Hair|የሰው ፀጉር|Rifeensa namaa|ናይ ሰብ ጸጉሪ|Timo dabiici ah
+Traditional Cloth|የባህል ልብስ|Uffata aadaa|ባህላዊ ክዳን|Dharka dhaqameed
+Traditional|የባህል ልብስ|Uffata aadaa|ባህላዊ ክዳን|Dharka dhaqameed
+Wellness|ጤናና ደህንነት|Fayyaa|ጥዕና|Caafimaad
+Lifestyle|የአኗኗር ዘይቤ|Jireenya|ኣነባብራ|Hab nololeed
+Salon|ሳሎን|Saaloonii|ሳሎን|Salon
+Salons|ሳሎኖች|Saaloonota|ሳሎናት|Salooyin
+Account|መለያ|Herrega|ሕሳብ|Akoon
+Bag|ቅርጫት|Boorsa|ቅርጫት|Bac
+Search fashion, beauty, accessories...|ፋሽን፣ ውበት እና መለዋወጫዎችን ይፈልጉ...|Faashinii, miidhagina fi meeshaalee barbaadi...|ፋሽን፣ ጽባቐን መለዋወጥን ድለ...|Raadi moodo, qurux iyo agab...
+A WORLD OF HER OWN · የሴቶች ዓለም|የሴቶች ዓለም · የራሷ ዓለም|DUNIYAA TIKKEE ISAATII|ናታ ዘላ ዓለም|DUNIYO LEEYAHAY
+Elegance in|ውበት በእያንዳንዱ|Bareedina|ጽባቐ ኣብ ነፍሲ ወከፍ|Quruxda
+every detail.|ዝርዝር ውስጥ።|waan xixiqqaa hundumaa keessatti.|ዝርዝር።|faahfaahin kasta ku jirta.
+Discover a considered collection of fashion, beauty and everyday luxuries — curated to celebrate every version of you.|በጥንቃቄ የተመረጠ የፋሽን፣ የውበት እና የዕለት ተዕለት የቅንጦት ምርቶች ስብስብ ይመልከቱ — እያንዳንዱን የእርስዎን ገጽታ ለማክበር የተዘጋጀ።|Kuusaa faashinii, miidhagina fi mi'a mi'aawaa guyyaa guyyaa of eeggannoodhaan filatame argadhu — bifa kee hundaa ayyaaneffachuuf qophaa'e.|ብጥንቃቐ ዝተመርጸ ናይ ፋሽን፣ ጽባቐን ናይ ዕለታዊ ቅንጦትን ምርጫ ርከብ — ነፍሲ ወከፍ ቅርጺ ናትካ ንምኽባር ዝተዳለወ።|Soo hel ururin si taxadar leh loo doortay oo moodo, qurux iyo raaxo maalinle ah leh — loogu talagalay inuu u dabaaldego nooc kasta oo adiga ka mid ah.
+Explore the collection|ስብስቡን ይመልከቱ|Kuusaa ilaali|ምርጫ ርአ|Eeg ururinta
+Discover your edit|የእርስዎን ምርጫ ያግኙ|Filannoo kee argadhu|ምርጫኹም ርከቡ|Hel doorashadaada
+Thoughtful finds for every mood, moment and ritual.|ለእያንዳንዱ ስሜት፣ ወቅት እና ልማድ በጥንቃቄ የተመረጡ ምርቶች።|Wantoota miira, yeroo fi aadaa hundaaf yaadaan filataman.|ንነፍሲ ወከፍ ስምዒት፣ እዋንን ልምድን ብሓሳብ ዝተመርጹ ዕቐባት።|Alaab si taxadar leh loo doortay dareen kasta, daqiiqad kasta iyo caado kasta.
+THE STYLE JOURNAL|የስታይል መጽሔት|JOORNAALII FAASHINII|መጽሔት ስታይል|JARIIDADA STAYLKA
+Dress like you mean it.|በልበ ሙሉነት ይልበሱ።|Of amantaan uffadhu.|ብእምነት ተኸደኑ።|Ku labis si aad u qabto.
+Pieces that make the everyday feel extraordinary.|የዕለት ተዕለት ኑሮን ልዩ የሚያደርጉ ምርቶች።|Wantoonni jireenya guyyaa guyyaa addaa taasisan.|ዕለታዊ ህይወት ፍሉይ ዘምጽኡ ዕቐባት።|Alaab ka dhigta maalinta caadiga ah mid aan caadi ahayn.
+Shop fashion|ፋሽን ይግዙ|Faashinii bitadhu|ፋሽን ዓሊብ|Ka iibso moodada
+YOUR DAILY RITUAL|የዕለት ተዕለት ልማድዎ|AADAA KEE GUYYAA GUYYAA|ዕለታዊ ልምድኹም|CAADADAADA MAALINLEEDKA
+A little glow goes a long way.|ትንሽ ብርሃን ብዙ ይሄዳል።|Calaqqisiin xiqqaan fageenya dhaqqaba.|ንእሽቶ ብርሃን ዓቢ ለውጢ የምጽእ።|Dhalaal yar ayaa fogaan tegaya.
+Beauty essentials for your own kind of radiance.|ለራስዎ ዓይነት ውበት የሚሆኑ መሠረታዊ ምርቶች።|Meeshaalee bu'uuraa miidhagina akka calaqqee keetiif.|ንናትካ ዓይነት ጽባቐ ዝኸውን መሰረታውያን።|Alaabta qurxinta muhiimka ah ee dhalaalkaaga.
+Shop beauty|ውበት ይግዙ|Miidhagina bitadhu|ጽባቐ ዓሊብ|Ka iibso quruxda
+The SABA collection|የ SABA ምርቶች|Kuusaa SABA|ናይ SABA ምርታት|Alaabta SABA
+Beautiful finds, selected with intention.|ሆን ተብለው የተመረጡ ውብ ምርቶች።|Wantoota miidhaga kaayyoodhaan filataman.|ብዓላማ ዝተመርጹ ጽቡቓት ዕቐባት።|Alaab quruxsan oo ulajeeddo leh loo doortay.
+Featured|ተመራጭ|Filatamaa|ዝተመርጸ|La soo bandhigay
+Price: low to high|ዋጋ፡ ከዝቅተኛ ወደ ከፍተኛ|Gatii: gadi aanaa gara olaanaa|ዋጋ፡ ካብ ትሑት ናብ ላዕለዋይ|Qiimaha: hoose ilaa sare
+Price: high to low|ዋጋ፡ ከከፍተኛ ወደ ዝቅተኛ|Gatii: olaanaa gara gadi aanaa|ዋጋ፡ ካብ ላዕለዋይ ናብ ትሑት|Qiimaha: sare ilaa hoose
+All categories|ሁሉም ምድቦች|Ramaddii hundaa|ኩሎም ምድባት|Dhammaan qaybaha
+Your wishlist|የእርስዎ የምኞት ዝርዝር|Tarree fedhii kee|ዝርዝር ድሌት|Liiska rabitaankaaga
+No products match your search. Please try another category.|ከፍለጋዎ ጋር የሚዛመድ ምርት የለም። እባክዎ ሌላ ምድብ ይሞክሩ።|Barbaacha keetiif oomishni hin argamne. Maaloo ramaddii biraa yaali.|ምስ ድለይኩም ዝሰማማዕ ምርቲ የለን። በጃኹም ካልእ ምድብ ፈትኑ።|Alaab la mid ah raadintaada ma jirto. Fadlan isku day qayb kale.
+Curated with care|በጥንቃቄ የተመረጠ|Of eeggannoodhaan filatame|ብጥንቃቐ ዝተመርጸ|Si taxadar leh loo doortay
+Thoughtful style and everyday essentials|የታሰበበት ስታይል እና ዕለታዊ አስፈላጊ ነገሮች|Istaayilii yaadaan hojjetame fi barbaachisaa guyyaa guyyaa|ብሓሳብ ዝተሰርሐ ስታይልን ዕለታዊ ኣድላዪታትን|Qaab si fiican loo fikiray iyo waxyaabaha maalinlaha ah
+Secure shopping|ደህንነቱ የተጠበቀ ግብይት|Bittaa nageenya qabu|ውሑስ ዕዳጋ|Wax iibsi ammaan ah
+Secure checkout integration planned|ደህንነቱ የተጠበቀ ክፍያ ይታቀዳል|Kaffaltiin nageenya qabu karoorfameera|ውሑስ ክፍሊት ክተኽሎ ተመዲቡ|Lacag bixin ammaan ah ayaa la qorsheeyay
+Here for you|ለእርስዎ እዚህ ነን|Siif as jirra|ንዓኻ ኣብዚ ኣሎና|Waan kuu joognaa
+Customer care and order support|የደንበኞች እንክብካቤ እና የትዕዛዝ ድጋፍ|Tajaajila maamilaa fi deeggarsa ajaja|ኣገልግሎት ዓማዊልን ደገፍ ትእዛዝን|Daryeelka macaamiisha iyo taageerada dalabka
+Made for her|ለእሷ የተሰራ|Isheef kan hojjetame|ንዓኣ ዝተሰርሐ|Loogu sameeyay iyada
+A marketplace celebrating women|ሴቶችን የሚያከብር የገበያ ቦታ|Gabaa dubartoota ayyaaneffatu|ደቂ ኣንስትዮ ዘኽብር ዕዳጋ|Suuq u dabaaldega haweenka
+THE SABA LETTER|የ SABA ደብዳቤ|XALAYAA SABA|ደብዳበ SABA|WARQADDA SABA
+A beautiful note, now and then.|አልፎ አልፎ የሚመጣ ውብ መልእክት።|Ergaa bareedduu yeroo yeroon.|ሓደ ሓደ ግዜ ዝመጽእ ጽብቕቲ መልእኽቲ።|Farriin qurux badan mar mar.
+Be first to discover new arrivals, edits and exclusive offers.|አዳዲስ ምርቶችን፣ ምርጫዎችን እና ልዩ ቅናሾችን በመጀመሪያ ይወቁ።|Oomisha haaraa, filannoo fi kenniinsa addaa duraan argadhu.|ሓደስቲ ምርትን ምርጫታትን ፍሉይ ቅናሽን ቀዳማይ ኩኑ ርከቡ።|Noqo kan ugu horreeya ee helo alaabta cusub, doorashooyinka iyo dalabyada gaarka ah.
+Join us|ይቀላቀሉን|Nu makami|ተሓወሱና|Nagu soo biir
+Your email address|የኢሜይል አድራሻዎ|Teessoo imeelii kee|ናይ ኢሜይል ኣድራሻኹም|Cinwaanka iimaylkaaga
+A considered destination for fashion, beauty and lifestyle. Made to celebrate her, in every season.|ለፋሽን፣ ለውበት እና ለአኗኗር ዘይቤ በጥንቃቄ የተመረጠ መዳረሻ። በየወቅቱ እሷን ለማክበር የተሰራ።|Bakka faashinii, miidhagina fi jireenyaaf of eeggannoodhaan filatame. Yeroo hundaa ishee ayyaaneffachuuf kan hojjetame.|ንፋሽን፣ ጽባቐን ኣነባብራን ብጥንቃቐ ዝተመርጸ መዕለቢ። ኣብ ነፍሲ ወከፍ ወቕቲ ንዓኣ ንምኽባር ዝተሰርሐ።|Meel si taxadar leh loo doortay oo loogu talagalay moodo, qurux iyo hab nololeed. Loo sameeyay inuu u dabaaldego iyada, xilli kasta.
+Customer care|የደንበኞች እንክብካቤ|Tajaajila maamilaa|ኣገልግሎት ዓማዊል|Daryeelka macaamiisha
+About SABA|ስለ SABA|Waa'ee SABA|ብዛዕባ SABA|Ku saabsan SABA
+Bags & accessories|ቦርሳዎች እና መለዋወጫዎች|Boorsaa fi meeshaalee|ቦርሳታትን መለዋወጥን|Boorsooyin iyo agab
+Delivery & returns|ማድረስ እና መመለስ|Geejjibaa fi deebisuu|ምብጽሓይን ምምላስን|Gaarsiin iyo soo celin
+Order tracking|የትዕዛዝ ክትትል|Hordoffii ajaja|ምክትታል ትእዛዝ|La socodka dalabka
+Contact SABA|SABAን ያነጋግሩ|SABA quunnamaa|ንSABA ተራኸቡ|La xiriir SABA
+FAQs|ተደጋጋሚ ጥያቄዎች|Gaaffilee yeroo baay'ee|ዝደጋገሙ ሕቶታት|Su'aalaha caadiga ah
+Our story|ታሪካችን|Seenaa keenya|ታሪኽና|Sheekadeena
+Sell with SABA|ከ SABA ጋር ይሽጡ|SABA waliin gurguri|ምስ SABA ሸጡ|La iibi SABA
+Privacy policy|የግላዊነት ፖሊሲ|Imaammata dhuunfaa|ፖሊሲ ብሕትውና|Siyaasadda khaaska
+Terms & conditions|ውሎች እና ሁኔታዎች|Haala fi dhimmoota|ውዕላትን ኩነታትን|Shuruudaha iyo xaaladaha
+Your shopping bag|የግዢ ቅርጫትዎ|Boorsa bitaa kee|ናይ ዕዳጋ ቅርጫትኩም|Bacaha wax iibsiga
+Your bag is waiting for something beautiful.|ቅርጫትዎ ውብ ነገር ይጠብቃል።|Boorsi kee wanta bareedaa eegaa jira.|ቅርጫትኩም ጽቡቕ ነገር ይጽበ ኣሎ።|Bacaaga ayaa sugaya wax qurux badan.
+Subtotal|ንዑስ ድምር|Waliigala xiqqaa|ንዑስ ጠቕላላ|Wadarta hoose
+Continue to checkout|ወደ ክፍያ ይቀጥሉ|Gara kaffaltii itti fufi|ናብ ክፍሊት ቀጽሉ|U sii wad lacag bixinta
+Add to bag|ወደ ቅርጫት ጨምር|Boorsatti dabali|ናብ ቅርጫት ወስኽ|Ku dar bacda
+View details|ዝርዝር ይመልከቱ|Bal'inaan ilaali|ዝርዝር ርአ|Eeg faahfaahinta
+Remove|አስወግድ|Haqi|ኣወግድ|Ka saar
+Your SABA account|የእርስዎ የ SABA መለያ|Herrega SABA kee|ናይ SABA ሕሳብኩም|Akoonkaaga SABA
+Welcome to SABA|እንኳን ወደ SABA በደህና መጡ|Baga nagaan gara SABA dhuftan|እንኳዕ ብደሓን ናብ SABA መጻእኩም|Ku soo dhawow SABA
+Your name|ስምዎ|Maqaa kee|ስምኩም|Magacaaga
+Email address|የኢሜይል አድራሻ|Teessoo imeelii|ኣድራሻ ኢሜይል|Cinwaanka iimaylka
+Continue|ቀጥል|Itti fufi|ቀጽል|Sii wad
+Added to your bag|ወደ ቅርጫትዎ ተጨምሯል|Boorsa keetti dabalameera|ናብ ቅርጫትኩም ተወሲኹ|Waa lagu daray bacdaada
+Wishlist updated|የምኞት ዝርዝር ተዘምኗል|Tarreen fedhii haaromfameera|ዝርዝር ድሌት ተሓዲሱ|Liiska rabitaanka waa la cusboonaysiiyay
+Thank you for joining the SABA letter|የ SABA ደብዳቤን ስለተቀላቀሉ እናመሰግናለን|SABA waliin makamuu keetiif galatoomi|ናብ ደብዳበ SABA ስለ ዝተሓወስኩም የቐንየልና|Waad ku mahadsantahay ku biirista warqadda SABA
+Demo profile saved|የሙከራ መለያ ተቀምጧል|Piroofaayilii qorannoo kuufameera|ናይ ፈተነ ፕሮፋይል ተዓቂቡ|Profile tijaabo ah waa la keydiyay`.split("\n").forEach(l=>{const a=l.split("|");D[a[0]]=a.slice(1)});
+let LANG="am";const LI={am:0,om:1,ti:2,so:3},orig=new WeakMap();
+function L(k){return LANG==="en"||!D[k]?k:(D[k][LI[LANG]]||k)}
+function trNode(n){const o=orig.has(n)?orig.get(n):n.nodeValue,k=o.trim();if(!D[k])return;orig.set(n,o);n.nodeValue=LANG==="en"?o:o.replace(k,L(k));}
+function trAttr(e){["placeholder","aria-label"].forEach(a=>{if(!e.hasAttribute(a))return;const m=e.__o=e.__o||{};if(!(a in m))m[a]=e.getAttribute(a);if(D[m[a]])e.setAttribute(a,L(m[a]));});}
+function trTree(r){if(r.nodeType===3){trNode(r);return;}const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1}),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(trNode);if(r.matches&&r.matches("[placeholder],[aria-label]"))trAttr(r);r.querySelectorAll("[placeholder],[aria-label]").forEach(trAttr);}
+new MutationObserver(ms=>{if(LANG==="en")return;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===3||n.nodeType===1)trTree(n);}));}).observe(document.documentElement,{childList:true,subtree:true});
+function applyLanguage(lang){LANG=lang;document.documentElement.lang=lang;localStorage.setItem("sabaLanguage",lang);trTree(document.body);}
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")}
+const $=id=>document.getElementById(id),money=n=>"ETB "+Number(n).toLocaleString("en-US");
+function save(){try{save0()}catch(e){toast("Storage is full. Please use smaller photos.")}}
+function save0(){localStorage.setItem("sabaPayments",JSON.stringify(payments));localStorage.setItem("sabaReports",JSON.stringify(reports));localStorage.setItem("sabaAccounts",JSON.stringify(accounts));localStorage.setItem("sabaProducts",JSON.stringify(products));localStorage.setItem("sabaCart",JSON.stringify(cart));localStorage.setItem("sabaWish",JSON.stringify(wish));localStorage.setItem("sabaOrders",JSON.stringify(orders));localStorage.setItem("sabaUser",JSON.stringify(user));}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2300)}
+function setActiveNav(c){document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.cat===c));}
+function setCategory(c){activeCat=c;onlyWish=false;$("filter").value=c;setActiveNav(c);$("heading").textContent=c==="All"?"The SABA collection":(c==="Hair"?"Human Hair":c==="Traditional"?"Traditional Cloth":c);render();$("shop").scrollIntoView({behavior:"smooth"});}
+const cardHTML=p=>`<article class="product"><div class="product-photo"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><button class="heart" aria-label="Wishlist" onclick="toggleWish(${p.id})">${wish.includes(p.id)?"♥":"♡"}</button>${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><div class="pinfo"><small>${p.cat}</small><h3>${esc(p.name)}</h3><span class="price">${money(p.price)}</span><button class="btn light" style="width:100%;margin-top:12px" onclick="showDetail(${p.id})">View details</button></div></article>`;
+function render(){
+ expireSellerListings();
+ let q=$("search").value.toLowerCase(),f=$("filter").value,sort=$("sort").value;
+ let list=products.filter(p=>p.status==="approved"&&(activeCat==="All"||p.cat===activeCat)&&(f==="All"||p.cat===f)&&(!onlyWish||wish.includes(p.id))&&(p.name+" "+p.cat).toLowerCase().includes(q));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ $("products").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">No products match your search. Please try another category.</div>';
+ {const s=$("salonProducts");if(s){const sl=products.filter(p=>p.status==="approved"&&p.cat==="Salon").slice(0,4);s.innerHTML=sl.length?sl.map(cardHTML).join(""):'<div class="empty">No salon services yet. Salons can join through Sell with SABA.</div>';}}
+ $("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);$("wishCount").textContent=wish.length;
+}
+function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();render();toast("Wishlist updated");}
+function addCart(id){let x=cart.find(x=>x.id===id);x?x.qty++:cart.push({id,qty:1});save();render();toast("Added to your bag");}
+function showDetail(id){let p=products.find(x=>x.id===id);detailId=id;const th=(p.imgs&&p.imgs.length>1)?'<div style="display:flex;gap:6px;margin-top:6px">'+p.imgs.map(u=>'<img src="'+u+'" alt="" style="width:64px;height:64px;object-fit:cover;cursor:pointer" onclick="document.getElementById(\'mainImg\').src=this.src">').join("")+"</div>":"";openModal(p.name,`<div class="product-detail"><div><img id="mainImg" src="${p.img}" alt="${esc(p.name)}">${th}</div><div><div class="eyebrow">${p.cat}</div><h2>${esc(p.name)}</h2><p class="price">${money(p.price)}</p><p class="smallnote">${esc(p.desc)}</p><p class="smallnote">Seller: ${esc(p.seller)}</p><button class="btn" onclick="addCart(${id});closeModal()">Add to bag</button> <button class="btn light" onclick="reportListing(${id})">Report listing</button></div></div>`);}
+function openDrawer(){$("overlay").classList.add("show");$("drawer").classList.add("show");renderCart();}
+function closeDrawer(){$("overlay").classList.remove("show");$("drawer").classList.remove("show");}
+function renderCart(){
+ $("cartLines").innerHTML=cart.length?cart.map(x=>{let p=products.find(p=>p.id===x.id);if(!p)return "";return `<div class="cartline"><img src="${p.img}"><div><strong>${esc(p.name)}</strong><p>${money(p.price)}</p><div class="qty"><button onclick="qty(${p.id},-1)">−</button>${x.qty}<button onclick="qty(${p.id},1)">+</button><button onclick="removeCart(${p.id})">Remove</button></div></div></div>`}).join(""):'<div class="empty">Your bag is waiting for something beautiful.</div>';
+ let total=cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0);
+ $("cartFoot").innerHTML=cart.length?`<div class="total"><span>Subtotal</span><span>${money(total)}</span></div><button class="btn" style="width:100%" onclick="checkout()">Continue to checkout</button><p class="smallnote">Demo only: no real payment is collected. Production checkout requires a secure backend and an approved payment gateway.</p>`:"";
+}
+function qty(id,n){let x=cart.find(x=>x.id===id);x.qty+=n;if(x.qty<1)removeCart(id);else{save();render();renderCart();}}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save();render();renderCart();}
+function openModal(title,body){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modal").classList.add("show");document.body.classList.add("lock");}
+function closeModal(){$("modal").classList.remove("show");document.body.classList.remove("lock");if(/^#(page-|sell)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);}
+function checkout(){
+ if(!user){closeDrawer();accountModal("Please sign in before checkout.");return;}
+ let total=cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0);
+ openModal("Delivery details",`<form id="checkoutForm"><div class="label">Full name</div><input class="field" name="name" required value="${user.name||""}"><div class="label">Phone number</div><input class="field" name="phone" required placeholder="+251..."><div class="label">Delivery address</div><textarea class="field" name="address" required rows="3" placeholder="City, area and delivery instructions"></textarea><p class="smallnote">Order total: <b>${money(total)}</b>. This demo records an order only; it does not take payment or verify a transfer.</p><button class="btn">Place demo order</button></form>`);
+ $("checkoutForm").onsubmit=e=>{e.preventDefault();let fd=new FormData(e.target);orders.unshift({id:"SABA-"+Date.now().toString().slice(-8),buyer:user.email,items:[...cart],total,status:"Awaiting payment setup",address:fd.get("address"),date:new Date().toLocaleDateString()});cart=[];save();render();closeModal();closeDrawer();toast("Demo order created");};
+}
+function accountModal(message=""){openModal("Your SABA account",`${message?`<p class="smallnote">${message}</p>`:""}<form id="loginForm"><div class="label">Your name</div><input class="field" name="name" required placeholder="Full name" value="${user?.name||""}"><div class="label">Email address</div><input class="field" name="email" type="email" required placeholder="you@example.com" value="${user?.email||""}"><div class="label">Phone number (not verified in prototype)</div><input class="field" name="phone" placeholder="+251..."><button class="btn">Continue</button></form><p class="smallnote">This is a local demo profile, not secure authentication. Real login and phone verification must be implemented on the server.</p><button class="btn light" onclick="closeModal();showDashboard()">Open seller / admin demo tools</button>`);
+ $("loginForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);user={name:f.get("name"),email:f.get("email"),phone:f.get("phone")};let ai=accounts.findIndex(a=>a.email===user.email);if(ai<0)accounts.push({...user,suspended:false});else accounts[ai]={...accounts[ai],...user};save();closeModal();toast("Demo profile saved");};
+}
+function showDashboard(){closeModal();$("dashboard").classList.add("show");$("dashboard").scrollIntoView({behavior:"smooth"});dash("orders");}
+const PAY={telebirr:"0911898184",cbe:"0911898184"},FEE=200;
+const ST={awaiting:"Awaiting payment",pending:"Pending payment verification",approved:"Live",rejected:"Payment rejected",suspended:"Suspended"};
+let curPanel="orders";
+function shrink(file,max){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72));};i.onerror=rej;i.src=r.result;};r.onerror=rej;r.readAsDataURL(file);});}
+const row=(l,r)=>`<div class="dashrow" style="align-items:flex-start"><span>${l}</span><span>${r}</span></div>`;
+const pname=id=>esc((products.find(p=>p.id===id)||{}).name||"(removed)");
+function reportListing(id){reports.push({id:Date.now(),pid:id,by:user?user.email:"guest",date:new Date().toLocaleDateString()});save();toast("Report sent to SABA");}
+function payDecision(id,ok){const x=payments.find(y=>y.id===id),p=x&&products.find(q=>q.id===x.pid);if(!x)return;x.status=ok?"approved":"rejected";if(p)p.status=ok?"approved":"rejected";save();render();dash("pending");toast(ok?"Payment approved. Listing is now public.":"Payment rejected. Listing stays private.");}
+function setListing(id,st){const p=products.find(x=>x.id===id);if(p)p.status=st;save();render();dash(curPanel);}
+function dismissReport(id){reports=reports.filter(r=>r.id!==id);save();dash("reports");}
+function toggleSeller(i){const a=accounts[i];a.suspended=!a.suspended;products.forEach(p=>{if(p.owner===a.email){if(a.suspended&&p.status==="approved")p.status="suspended";else if(!a.suspended&&p.status==="suspended")p.status="approved";}});save();render();dash("sellers");}
+function payModal(pid){const p=products.find(x=>x.id===pid);if(!p)return;
+ openModal("Pay to publish",`<p class="smallnote">Listing: <b>${esc(p.name)}</b></p><div class="plan-card featured"><div class="eyebrow">AMOUNT TO PAY</div><h2>${money(FEE)}</h2><p>Send exactly this amount to either account, then enter the transaction number and upload your payment proof.</p><p><b>Telebirr:</b> ${PAY.telebirr}<br><b>CBE Birr:</b> ${PAY.cbe}</p></div><form id="payForm"><div class="label">Transaction number</div><input class="field" name="txn" required minlength="4"><div class="label">Payment proof (screenshot)</div><input class="field" name="proof" type="file" accept="image/*" required><p class="smallnote">Your listing stays private until SABA checks your payment and approves it.</p><button class="btn">Submit for verification</button></form>`);
+ $("payForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);let proof;try{proof=await shrink(f.get("proof"),1000);}catch(_){toast("Could not read the proof image.");return;}
+  payments.unshift({id:"PAY-"+Date.now(),pid,owner:user.email,seller:user.name,phone:user.phone,txn:String(f.get("txn")).trim(),proof,amount:FEE,status:"pending",date:new Date().toLocaleDateString()});
+  p.status="pending";save();closeModal();showDashboard();dash("myproducts");toast("Submitted. Waiting for SABA to verify your payment.");};}
+async function submitListing(e){e.preventDefault();
+ const acc=accounts.find(a=>a.email===user.email);
+ if(acc&&acc.suspended){toast("This seller account is suspended.");return;}
+ if(!user.phone){accountModal("Add your phone number to start selling.");return;}
+ const f=new FormData(e.target),files=f.getAll("photos").filter(x=>x&&x.size);
+ if(!files.length||files.length>4){toast("Upload 1 to 4 photos.");return;}
+ let imgs;try{imgs=await Promise.all(files.map(x=>shrink(x,900)));}catch(_){toast("Could not read a photo.");return;}
+ const p={id:Date.now(),name:f.get("name"),cat:f.get("cat"),price:Number(f.get("price")),img:imgs[0],imgs,tag:"SELLER LISTING",seller:user.name,owner:user.email,status:"awaiting",desc:f.get("desc")};
+ products.unshift(p);save();payModal(p.id);}
+function dash(panel){
+ curPanel=panel;let out="";
+ const mine=products.filter(p=>user&&p.owner===user.email);
+ if(panel==="orders")out=orders.length?orders.map(o=>`<div class="dashrow"><span><b>${o.id}</b><br>${o.date} · ${money(o.total)}</span><span class="status">${o.status}</span></div>`).join(""):"No demo orders yet.";
+ if(panel==="sell")out=user?`<h3>Add a product</h3><p class="smallnote">1. Fill in your product and add up to 4 photos. 2. Pay ${money(FEE)} to the Telebirr or CBE Birr number shown next. 3. Enter your transaction number and upload your payment proof. 4. SABA checks your payment. Your product goes public only after approval.</p><form id="sellForm" class="formgrid"><div><div class="label">Product name</div><input class="field" name="name" required></div><div><div class="label">Category</div><select class="field" name="cat"><option value="Fashion">Fashion</option><option value="Traditional">Traditional Cloth</option><option value="Beauty">Beauty</option><option value="Bags">Bags</option><option value="Jewelry">Jewelry</option><option value="Intimates">Intimates</option><option value="Hair">Hair</option><option value="Wellness">Wellness</option><option value="Salon">Salon</option><option value="Lifestyle">Lifestyle</option></select></div><div><div class="label">Price (ETB)</div><input class="field" name="price" type="number" min="1" required></div><div><div class="label">Photos (1 to 4)</div><input class="field" name="photos" type="file" accept="image/*" multiple required></div><div class="wide"><div class="label">Description</div><textarea class="field" name="desc" rows="3" required></textarea></div><div class="wide"><button class="btn">Continue to payment</button></div></form>`:`<p>Create your account first to sell on SABA.</p><button class="btn" onclick="accountModal()">Create account</button>`;
+ if(panel==="myproducts")out=mine.map(p=>row(`<b>${esc(p.name)}</b> · ${money(p.price)}`,`<span class="status">${ST[p.status]||p.status}</span>${p.status==="awaiting"||p.status==="rejected"?` <button class="btn" onclick="payModal(${p.id})">Pay now</button>`:""}`)).join("")||"You have not added any products yet.";
+ if(panel==="pending")out=payments.filter(x=>x.status==="pending").map(x=>{const dup=payments.filter(y=>y.txn===x.txn).length>1;return row(`<b>${pname(x.pid)}</b> · ${money(x.amount)}<br>${esc(x.seller)} · ${esc(x.phone)} · ${x.date}<br>Transaction: <b>${esc(x.txn)}</b>${dup?' <span class="status">⚠ duplicate transaction number</span>':""}<br><img src="${x.proof}" alt="Payment proof" style="max-width:160px;margin-top:8px;border:1px solid var(--line)">`,`<button class="btn" onclick="payDecision('${x.id}',true)">Approve Payment</button> <button class="btn light" onclick="payDecision('${x.id}',false)">Reject Payment</button>`);}).join("")||"No payments waiting for verification.";
+ if(panel==="approved")out=products.filter(p=>p.owner&&(p.status==="approved"||p.status==="suspended")).map(p=>row(`<b>${esc(p.name)}</b> · ${esc(p.seller)}`,`<span class="status">${ST[p.status]}</span> <button class="btn light" onclick="setListing(${p.id},'${p.status==="approved"?"suspended":"approved"}')">${p.status==="approved"?"Suspend":"Restore"}</button>`)).join("")||"No approved seller listings yet.";
+ if(panel==="rejected")out=payments.filter(x=>x.status==="rejected").map(x=>row(`<b>${pname(x.pid)}</b><br>${esc(x.seller)} · txn ${esc(x.txn)} · ${x.date}`,`<span class="status">Rejected</span>`)).join("")||"No rejected payments.";
+ if(panel==="sellers")out=accounts.map((a,i)=>row(`<b>${esc(a.name)}</b><br>${esc(a.email)} · ${esc(a.phone||"no phone")}<br>${products.filter(p=>p.owner===a.email).length} listings`,`<span class="status">${a.suspended?"Suspended":"Active"}</span> <button class="btn light" onclick="toggleSeller(${i})">${a.suspended?"Reinstate":"Suspend"}</button>`)).join("")||"No seller accounts yet.";
+ if(panel==="reports")out=reports.map(r=>row(`<b>${pname(r.pid)}</b><br>Reported by ${esc(r.by)} · ${r.date}`,`<button class="btn" onclick="setListing(${r.pid},'suspended')">Suspend listing</button> <button class="btn light" onclick="dismissReport(${r.id})">Dismiss</button>`)).join("")||"No reports.";
+ if(panel==="suspicious"){const dupP=payments.filter(x=>payments.filter(y=>y.txn===x.txn).length>1),hot=products.filter(p=>p.status!=="suspended"&&reports.filter(r=>r.pid===p.id).length>=2);out=dupP.map(x=>row(`<b>${pname(x.pid)}</b><br>${esc(x.seller)} · txn ${esc(x.txn)}`,`<span class="status">Duplicate transaction number</span>`)).join("")+hot.map(p=>row(`<b>${esc(p.name)}</b><br>${esc(p.seller)}`,`<span class="status">${reports.filter(r=>r.pid===p.id).length} reports</span> <button class="btn light" onclick="setListing(${p.id},'suspended')">Suspend</button>`)).join("")||"Nothing suspicious right now.";}
+ $("dashcontent").innerHTML=out;
+ if(panel==="sell"&&user)$("sellForm").onsubmit=submitListing;
+}
+
+document.querySelector(".categories").onclick=e=>{let b=e.target.closest("[data-cat]");if(b)setCategory(b.dataset.cat);};
+$("search").oninput=render;$("sort").onchange=render;$("filter").onchange=()=>{activeCat="All";render();};
+$("cartBtn").onclick=openDrawer;$("closeDrawer").onclick=closeDrawer;$("overlay").onclick=closeDrawer;$("accountBtn").onclick=()=>accountModal();$("wishBtn").onclick=()=>{onlyWish=!onlyWish;activeCat="All";$("filter").value="All";$("heading").textContent=onlyWish?"Your wishlist":"The SABA collection";render();$("shop").scrollIntoView({behavior:"smooth"});};
+$("language").value=localStorage.getItem("sabaLanguage")||"am";$("language").onchange=e=>applyLanguage(e.target.value);
+$("themeBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("sabaTheme",document.body.classList.contains("dark")?"dark":"light");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾";};
+if(localStorage.getItem("sabaTheme")==="dark"){document.body.classList.add("dark");$("themeBtn").textContent="☀";}
+applyLanguage($("language").value);document.querySelector('#nav a[data-key="discover"]').classList.add("active");
+$("closeModal").onclick=closeModal;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal();};$("hideDash").onclick=()=>$("dashboard").classList.remove("show");
+document.querySelector(".dashnav").onclick=e=>{let b=e.target.closest("[data-panel]");if(b)dash(b.dataset.panel);};
+$("newsletter").onsubmit=e=>{e.preventDefault();toast("Thank you for joining the SABA letter");e.target.reset();};
+render();
+const CONTACT_PHONE=PAY.telebirr;
+const PAGES={
+delivery:["Delivery & returns","<p>SABA connects buyers with sellers. Delivery time, fee and area are agreed with the seller before you pay.</p><p>If an item arrives damaged or not as described, contact SABA within 48 hours with photos and your order number.</p>"],
+tracking:["Order tracking",'<form id="trackForm"><div class="label">Order number</div><input class="field" name="id" placeholder="SABA-12345678" required><button class="btn">Track order</button></form><div id="trackOut" class="smallnote"></div>'],
+contact:["Contact SABA","<p>Call or message us: <a href=\"tel:"+CONTACT_PHONE+"\"><b>"+CONTACT_PHONE+"</b></a></p><p class=\"smallnote\">Open every day. Please include your order number.</p>"],
+faq:["FAQs","<p><b>How do I sell?</b><br>Create an account, add your product with up to 4 photos, pay the listing fee by Telebirr or CBE Birr, then upload your payment proof.</p><p><b>When does my product go live?</b><br>After SABA checks your payment and approves it.</p><p><b>How much is a listing?</b><br>"+money(FEE)+" per listing.</p><p><b>Salons?</b><br>Salons list their services in the Salon category the same way.</p>"],
+story:["Our story","<p>SABA is a women's marketplace for fashion, traditional cloth, beauty, hair, wellness, salons and lifestyle, made for Ethiopia.</p>"],
+privacy:["Privacy policy","<p>We store your name, email and phone number to run your account and verify payments. Payment proofs are private and visible only to you and SABA. We do not sell your data.</p>"],
+terms:["Terms & conditions","<p>Sellers must list real products and services. Listing fees are verified manually and are non-refundable once a listing is approved. SABA may suspend any listing or account that breaks these rules.</p>"]};
+function openPage(k){const p=PAGES[k];if(!p)return;openModal(p[0],p[1]);
+ if(k==="tracking")$("trackForm").onsubmit=e=>{e.preventDefault();const id=String(new FormData(e.target).get("id")).trim().toUpperCase(),o=orders.find(x=>x.id===id);$("trackOut").innerHTML=o?"<p><b>"+esc(o.id)+"</b> · "+esc(o.date)+" · "+money(o.total)+"<br>Status: <b>"+esc(o.status)+"</b></p>":"No order found with that number on this device.";};}
+function route(){const h=location.hash;if(h.indexOf("#page-")===0)openPage(h.slice(6));else if(h==="#sell"){if(!user)accountModal("Create an account or sign in to sell.");else{showDashboard();dash("sell");}}}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b||b.closest(".categories"))return;e.preventDefault();setCategory(b.dataset.cat);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer();}});
+route();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="supabase-sync.js"></script>
+</body></html>
