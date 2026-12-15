@@ -170,6 +170,32 @@ html body .search{gap:6px!important}
 html body .search>button{order:-1!important}
 }
 </style>
+<style id="pro-header2">
+html body .header .headrow{align-items:center!important}
+html body .header a[aria-label="SABA home"]{min-width:0;max-width:100%}
+html body .head-actions{min-width:0;flex-wrap:nowrap!important;gap:6px!important}
+html body .head-actions>*{min-width:0;max-width:100%}
+html body .head-actions button.plain,html body .head-actions select.plain{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .head-actions #language{border:1px solid #eadfe3!important;border-radius:18px!important;background:#fff!important;color:#2a1a22!important;height:32px;max-width:120px}
+html body .head-actions #themeBtn{width:32px;height:32px;padding:0!important;border:1px solid #eadfe3!important;border-radius:50%!important;background:#fff!important;font-size:15px!important;line-height:1}
+html body .head-actions #hdrAvatar{position:static!important;z-index:auto!important;flex:none!important}
+.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+html body{top:0!important;position:static!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+@media(max-width:650px){
+html body .headrow{grid-template-columns:minmax(0,1fr) auto!important;column-gap:8px!important}
+html body .header .logo{font-size:24px!important;white-space:nowrap}
+html body .header .sublogo{font-size:9px!important;line-height:1.25!important;white-space:normal!important;max-width:42vw;overflow-wrap:anywhere}
+html body .head-actions{gap:4px!important}
+html body .head-actions #accountBtn,html body .head-actions #wishBtn,html body .head-actions #cartBtn{position:relative;width:30px;height:30px;padding:0!important;font-size:0!important;color:transparent!important;border:1px solid #eadfe3!important;border-radius:50%!important;background-color:#fff!important;background-repeat:no-repeat!important;background-position:center!important;background-size:17px!important;flex:none}
+html body .head-actions #accountBtn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a3a50' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1-5 5-7 8-7s7 2 8 7'/%3E%3C/svg%3E")!important}
+html body .head-actions #wishBtn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a3a50' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.500-7 10-7 10z'/%3E%3C/svg%3E")!important}
+html body .head-actions #cartBtn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a3a50' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 8h14l-1 12H6z'/%3E%3Cpath d='M9 8a3 3 0 016 0'/%3E%3C/svg%3E")!important}
+html body .head-actions #wishCount,html body .head-actions #cartCount{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#7a3a50;color:#fff;font-size:9px!important;line-height:15px;text-align:center}
+html body .head-actions #language{max-width:64px!important;padding:0 4px!important;font-size:11px!important}
+html body .head-actions #themeBtn{width:30px;height:30px}
+}
+</style>
 </head>
 <body>
 <div class="promo">COMPLIMENTARY DELIVERY ON SELECT ORDERS · DISCOVER YOUR SABA</div>
@@ -481,7 +507,7 @@ route();
 <script src="supabase-sync.js?v=1797368308"></script>
 <footer id="credit" style="text-align:center;font-size:10px;line-height:1.5;opacity:.55;padding:14px 8px;color:inherit">SABA · ሳባ<br>Developed by Sasi Developers · Nahom Zewge, CTO<br>© 2026 Sasi Developers. All rights reserved.</footer>
 <script src="chat.js?v=3" defer></script>
-<script src="saba-extra.js?v=1797374944" defer></script>
+<script src="saba-extra.js?v=1797375615" defer></script>
 <script src="saba-lock.js?v=5" defer></script>
 <script src="saba-gate.js?v=4" defer></script>
 <script src="saba-eye.js?v=1" defer></script>

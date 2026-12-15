@@ -80,3 +80,69 @@ window.getLoc = function (b) {
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
   setTimeout(fix, 1500);
 })();
+
+/* langAll: many languages through automatic translation */
+(function () {
+  var D = document, NATIVE = ["am", "en", "om", "ti", "so"];
+  var MORE = [["af","Afrikaans"],["sq","Shqip"],["ar","العربية"],["hy","Հայերեն"],["az","Azərbaycan"],["eu","Euskara"],["be","Беларуская"],["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["my","မြန်မာ"],["ca","Català"],["ceb","Cebuano"],["zh-CN","中文 (简体)"],["zh-TW","中文 (繁體)"],["hr","Hrvatski"],["cs","Čeština"],["da","Dansk"],["nl","Nederlands"],["et","Eesti"],["fil","Filipino"],["fi","Suomi"],["fr","Français"],["gl","Galego"],["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["gu","ગુજરાતી"],["ht","Kreyòl ayisyen"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["rw","Kinyarwanda"],["ko","한국어"],["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["lv","Latviešu"],["lt","Lietuvių"],["lg","Luganda"],["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],["sm","Samoan"],["sr","Српски"],["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],["sl","Slovenščina"],["es","Español"],["su","Sundanese"],["sw","Kiswahili"],["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],["uk","Українська"],["ur","اردو"],["uz","Oʻzbek"],["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],["yo","Yorùbá"],["zu","isiZulu"]];
+  var sel = D.getElementById("language");
+  if (!sel) return;
+
+  function getCk() { return /(?:^|;\s*)googtrans=([^;]*)/.test(D.cookie) ? RegExp.$1 : ""; }
+  function setCk(v) {
+    var host = location.hostname;
+    D.cookie = "googtrans=" + v + "; path=/";
+    if (host.indexOf(".") > -1) D.cookie = "googtrans=" + v + "; path=/; domain=" + host;
+  }
+  function clearCk() {
+    var past = "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    D.cookie = "googtrans" + past;
+    D.cookie = "googtrans" + past + "; domain=" + location.hostname;
+  }
+
+  /* no translation of the logo, language names and credit */
+  [".header .logo", ".footer .logo", "#language", "#hdrAvatar", "#credit"].forEach(function (q) {
+    D.querySelectorAll(q).forEach(function (e) { e.setAttribute("translate", "no"); e.classList.add("notranslate"); });
+  });
+
+  /* build grouped menu */
+  var g1 = D.createElement("optgroup"); g1.label = "Full translation";
+  Array.prototype.slice.call(sel.options).forEach(function (o) { g1.appendChild(o); });
+  sel.appendChild(g1);
+  var g2 = D.createElement("optgroup"); g2.label = "More languages (auto-translate)";
+  MORE.forEach(function (l) {
+    var o = D.createElement("option"); o.value = l[0]; o.textContent = l[1]; g2.appendChild(o);
+  });
+  sel.appendChild(g2);
+
+  var saved = "";
+  try { saved = localStorage.getItem("sabaGT") || ""; } catch (e) {}
+  if (saved && !getCk()) saved = "";
+
+  if (saved) {
+    setTimeout(function () { sel.value = saved; }, 400);
+    var holder = D.createElement("div");
+    holder.id = "gt_el"; holder.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden";
+    D.body.appendChild(holder);
+    window.sabaGTInit = function () {
+      try { new google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "gt_el"); } catch (e) {}
+    };
+    var sc = D.createElement("script");
+    sc.src = "https://translate.google.com/translate_a/element.js?cb=sabaGTInit";
+    sc.async = true; D.head.appendChild(sc);
+  }
+
+  sel.addEventListener("change", function (e) {
+    var v = sel.value;
+    if (NATIVE.indexOf(v) < 0) {
+      e.stopImmediatePropagation();
+      try { localStorage.setItem("sabaGT", v); } catch (x) {}
+      setCk("/en/" + v);
+      location.reload();
+    } else if (getCk() || saved) {
+      try { localStorage.removeItem("sabaGT"); } catch (x) {}
+      clearCk();
+      setTimeout(function () { location.reload(); }, 200);
+    }
+  }, true);
+})();
