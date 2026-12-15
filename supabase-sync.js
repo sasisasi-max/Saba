@@ -128,10 +128,11 @@ async function tgGate() {
     const st = await sb.rpc("tg_start");
     if (st.error || !st.data) { toast(st.error ? st.error.message : "Could not start verification."); return false; }
     const url = "https://t.me/sasisaba_bot?start=" + st.data;
+    const web = "https://web.telegram.org/k/?tgaddr=" + encodeURIComponent("tg://resolve?domain=sasisaba_bot&start=" + st.data);
     return await new Promise(function (res) {
       const box = document.createElement("div");
       box.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
-      box.innerHTML = "<div style=\"background:#fff;color:#111;border-radius:14px;padding:24px;max-width:340px;text-align:center;font:16px system-ui\"><h3 style=\"margin:0 0 8px\">Verify with Telegram</h3><p style=\"margin:0 0 16px\">Open the bot and press Start to confirm your account.</p><a href=\"" + url + "\" target=\"_blank\" style=\"display:block;padding:12px;background:#229ED9;color:#fff;border-radius:8px;text-decoration:none\">Open Telegram bot</a><p style=\"margin:14px 0 6px;font-size:13px;opacity:.7\">Waiting for verification...</p><button type=\"button\" id=\"tgLater\" style=\"background:none;border:0;color:#555;text-decoration:underline;font-size:13px\">Later</button></div>";
+      box.innerHTML = "<div style=\"background:#fff;color:#111;border-radius:14px;padding:24px;max-width:340px;text-align:center;font:16px system-ui\"><h3 style=\"margin:0 0 8px\">Verify with Telegram</h3><p style=\"margin:0 0 16px\">Open the bot and press Start to confirm your account.</p><a href=\"" + url + "\" target=\"_blank\" style=\"display:block;padding:12px;background:#229ED9;color:#fff;border-radius:8px;text-decoration:none\">Open Telegram bot</a><a href=\"" + web + "\" target=\"_blank\" style=\"display:block;margin-top:8px;padding:10px;border:1px solid #229ED9;color:#229ED9;border-radius:8px;text-decoration:none\">Open in Telegram Web</a><p style=\"margin:10px 0 0;font-size:12px;opacity:.7\">Or send this message to the bot:<br><b>/start " + st.data + "</b></p><p style=\"margin:14px 0 6px;font-size:13px;opacity:.7\">Waiting for verification...</p><button type=\"button\" id=\"tgLater\" style=\"background:none;border:0;color:#555;text-decoration:underline;font-size:13px\">Later</button></div>";
       document.body.appendChild(box);
       const done = function (ok) { clearInterval(t); box.remove(); res(ok); };
       const t = setInterval(async function () {
