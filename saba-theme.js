@@ -1,12 +1,14 @@
-/* always dark; photos and image backgrounds keep real colors */
+/* always dark; photos and image backgrounds keep real colors, also on hover */
 (function () {
   var D = document, R = D.documentElement, INV = "invert(1) hue-rotate(180deg)";
   try { localStorage.removeItem("sabaTheme"); } catch (e) {}
   var st = D.createElement("style"); st.id = "theme-css";
   st.textContent =
     'html.dark{filter:' + INV + ';background:#fff;color-scheme:dark}' +
-    'html.dark img,html.dark video,html.dark canvas,html.dark picture,html.dark svg image,html.dark .keep-img{filter:' + INV + '}' +
-    'html.dark .keep-img img,html.dark .keep-img video,html.dark .keep-img canvas,html.dark .keep-img picture,html.dark .keep-img svg image{filter:none}';
+    'html.dark img,html.dark video,html.dark canvas,html.dark picture,html.dark svg image,html.dark .keep-img,' +
+    'html.dark img:hover,html.dark video:hover,html.dark .keep-img:hover,html.dark :hover>img,html.dark :hover>.keep-img{filter:' + INV + ' !important}' +
+    'html.dark .keep-img img,html.dark .keep-img video,html.dark .keep-img canvas,html.dark .keep-img picture,html.dark .keep-img svg image,' +
+    'html.dark .keep-img:hover img,html.dark .keep-img:hover video,html.dark .keep-img :hover{filter:none !important}';
   D.head.appendChild(st);
   R.classList.add("dark");
   var meta = D.querySelector('meta[name="theme-color"]');
@@ -21,12 +23,14 @@
       return url(getComputedStyle(el, "::before").backgroundImage) || url(getComputedStyle(el, "::after").backgroundImage);
     } catch (e) { return false; }
   }
-  function scan() {
+  function scan(root) {
     if (!D.body) return;
-    var all = D.body.querySelectorAll("*");
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      if (SKIP[el.tagName] || el.closest(".keep-img") || el.closest("svg")) continue;
+    root = root || D.body;
+    var list = [root], q = root.querySelectorAll("*");
+    for (var j = 0; j < q.length; j++) list.push(q[j]);
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (SKIP[el.tagName] || el.closest(".keep-img") && !el.classList.contains("keep-img") || el.closest("svg")) continue;
       if (hasImg(el)) {
         el.classList.add("keep-img");
         var kids = el.querySelectorAll(".keep-img");
@@ -35,7 +39,13 @@
     }
   }
   var t = null;
-  function later() { clearTimeout(t); t = setTimeout(scan, 250); }
+  function later() { clearTimeout(t); t = setTimeout(function () { scan(); }, 250); }
   D.addEventListener("DOMContentLoaded", function () { scan(); new MutationObserver(later).observe(D.documentElement, { childList: true, subtree: true }); });
   window.addEventListener("load", function () { scan(); setTimeout(scan, 800); });
+  var ht = null;
+  D.addEventListener("mouseover", function (e) {
+    var r = e.target && e.target.closest ? e.target.closest(".product,.card,article,li") : null;
+    if (!r) return;
+    clearTimeout(ht); ht = setTimeout(function () { scan(r); }, 60);
+  }, { passive: true });
 })();
