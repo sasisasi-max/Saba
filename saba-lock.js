@@ -5,7 +5,7 @@
   function close() { if (box) { box.remove(); box = null; } }
   function ui(html) {
     close(); box = D.createElement("div");
-    box.style.cssText = "position:fixed;inset:0;background:rgba(40,10,25,.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px";
+    box.style.cssText = "visibility:visible;position:fixed;inset:0;background:#2a0a19;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px";
     box.innerHTML = '<div style="background:#fff;color:#111;border-radius:14px;padding:22px;max-width:320px;width:100%;text-align:center;font:16px system-ui">' + html + "</div>";
     D.body.appendChild(box); return box;
   }
@@ -45,6 +45,6 @@
   setTimeout(function () {
     check();
     try { sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_IN") setTimeout(check, 500); }); } catch (e) {}
-  }, 2000);
+  }, 500);
   setInterval(check, 20000);
 })();
