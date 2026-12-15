@@ -2,6 +2,9 @@
 (function () {
   var D = document, uid = null, admin = false, fab = null;
   var L = { pending_payment: "Awaiting payment", payment_review: "Payment under review", paid_held: "Paid, preparing", shipped: "Shipped", delivered: "Delivered", released: "Completed", cancelled: "Cancelled", disputed: "Dispute open", refunded: "Refunded" };
+  var C = { pending_payment: ["#b26a00", "#fff3e0"], payment_review: ["#1565c0", "#e3f2fd"], paid_held: ["#6a1b9a", "#f3e5f5"], shipped: ["#00796b", "#e0f2f1"], delivered: ["#2e7d32", "#e8f5e9"], released: ["#1b5e20", "#c8e6c9"], cancelled: ["#616161", "#eeeeee"], disputed: ["#c62828", "#ffebee"], refunded: ["#5d4037", "#efebe9"] };
+  function col(s) { return C[s] || ["#555555", "#eeeeee"]; }
+  function chip(s) { var c = col(s); return "color:" + c[0] + ";background:" + c[1] + ";padding:2px 8px;border-radius:10px;font-weight:600"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function say(m) { try { toast(m); } catch (e) { alert(m); } }
   function fmt(n) { try { return money(n); } catch (e) { return n + " ETB"; } }
@@ -84,9 +87,9 @@
     var mineB = o.buyer_id === uid, mineS = o.seller_id === uid, s = o.status;
     var items = (o.order_items || []).map(function (i) { return esc(i.name) + " × " + i.qty; }).join("<br>");
     var ev = (o.order_events || []).slice().sort(function (a, b) { return new Date(a.at) - new Date(b.at); }).map(function (e) {
-      return '<div style="font-size:12px;opacity:.75">' + esc(L[e.status] || e.status) + " · " + new Date(e.at).toLocaleString([], { dateStyle: "short", timeStyle: "short" }) + (e.note ? " · " + esc(e.note) : "") + "</div>";
+      return '<div style="font-size:12px;color:' + col(e.status)[0] + '"><b>' + esc(L[e.status] || e.status) + '</b>' + " · " + new Date(e.at).toLocaleString([], { dateStyle: "short", timeStyle: "short" }) + (e.note ? " · " + esc(e.note) : "") + "</div>";
     }).join("");
-    d.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(o.code) + '</b><span class="status">' + esc(L[s] || s) + '</span></div><div class="smallnote" style="margin:4px 0">' + items + "<br><b>" + fmt(o.total) + "</b></div>" + ev;
+    d.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(o.code) + '</b><span class="status" style="' + chip(s) + '">' + esc(L[s] || s) + '</span></div><div class="smallnote" style="margin:4px 0">' + items + "<br><b>" + fmt(o.total) + "</b></div>" + ev;
     if ((mineS || admin) && o.ship_address) d.insertAdjacentHTML("beforeend", '<div class="smallnote" style="margin-top:6px">Ship to: ' + esc(o.ship_name) + " · " + esc(o.ship_phone) + "<br>" + esc(o.ship_address) + "</div>");
     if (o.track_note) d.insertAdjacentHTML("beforeend", '<div class="smallnote">Tracking: ' + esc(o.track_note) + "</div>");
     if (o.status === "released" && (mineS || admin)) d.insertAdjacentHTML("beforeend", '<div class="smallnote"><b>Payout sent to the seller</b>' + (o.payout_ref ? " · ref " + esc(o.payout_ref) : "") + "</div>");

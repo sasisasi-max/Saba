@@ -45,6 +45,7 @@ const TABS = [
   ["dispute", "Disputes", o => o.status === "disputed"],
   ["all", "All", () => true]
 ];
+const COL = { pending_payment: ["#b26a00", "#fff3e0"], payment_review: ["#1565c0", "#e3f2fd"], paid_held: ["#6a1b9a", "#f3e5f5"], shipped: ["#00796b", "#e0f2f1"], delivered: ["#2e7d32", "#e8f5e9"], released: ["#1b5e20", "#c8e6c9"], cancelled: ["#616161", "#eeeeee"], disputed: ["#c62828", "#ffebee"], refunded: ["#5d4037", "#efebe9"] };
 let rows = [], people = {}, tab = "verify";
 
 function msg(t, ok) { const m = $("#msg"); m.textContent = t || ""; m.style.color = ok ? "#1b5e20" : "#b71c1c"; }
@@ -95,7 +96,7 @@ function card(o) {
   const d = document.createElement("div"); d.className = "card";
   const top = add(d, "div", "", "top");
   add(top, "b", o.code);
-  add(top, "span", LBL[o.status] || o.status, "st");
+  const sp = add(top, "span", LBL[o.status] || o.status, "st"); const cc = COL[o.status]; if (cc) { sp.style.color = cc[0]; sp.style.background = cc[1]; }
   add(d, "div", "Total: " + money(o.total) + " · " + new Date(o.created_at).toLocaleDateString(), "mute");
   add(d, "div", "Buyer: " + who(o.buyer_id), "mute");
   add(d, "div", "Seller: " + who(o.seller_id), "mute");
