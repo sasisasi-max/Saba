@@ -96,7 +96,7 @@
         row.appendChild(btn("Cancel", "light", function () { if (confirm("Cancel this order?")) act("order_cancel", { p_order: o.id }, "Order cancelled"); }));
       }
       if (s === "payment_review") row.insertAdjacentHTML("beforeend", '<div class="smallnote">SABA is checking your payment.</div>');
-      if (s === "shipped") row.appendChild(btn("Confirm delivery", "", function () { if (confirm("Confirm you received the item?")) act("order_confirm", { p_order: o.id }, "Delivery confirmed"); }));
+      if (s === "shipped") row.appendChild(btn("I received my order", "", function () { if (confirm("Confirm you received the item?")) act("order_confirm", { p_order: o.id }, "Delivery confirmed"); }));
       if (s === "paid_held" || s === "shipped" || s === "delivered") row.appendChild(btn("Report a problem", "light", function () { var t = prompt("What is the problem?"); if (t) act("order_dispute", { p_order: o.id, p_reason: t }, "Dispute opened"); }));
     }
     if (mineS && s === "paid_held") row.appendChild(btn("Mark as shipped", "", function () { var t = prompt("Tracking note (courier, number, date):", ""); if (t !== null) act("order_ship", { p_order: o.id, p_track: t }, "Marked as shipped"); }));
@@ -110,6 +110,7 @@
         row.appendChild(btn("Confirm payment", "", function () { if (confirm("Confirm that " + fmt(o.total) + " arrived in the SABA account?")) act("admin_confirm_payment", { p_order: o.id, p_ok: true }, "Payment confirmed"); }));
         row.appendChild(btn("Reject", "light", function () { var t = prompt("Reason:", "Payment not found"); if (t !== null) act("admin_confirm_payment", { p_order: o.id, p_ok: false, p_note: t }, "Payment rejected"); }));
       }
+      if (s === "delivered") { var dv = (o.order_events || []).filter(function (e) { return e.status === "delivered"; })[0]; row.insertAdjacentHTML("beforeend", '<div class="smallnote">Buyer confirmed receiving the order' + (dv ? " on " + new Date(dv.at).toLocaleDateString() : "") + ".</div>"); }
       if (s === "delivered") row.appendChild(btn("Release payout", "", function () { if (confirm("Send the payout to the seller?")) act("admin_release", { p_order: o.id }, "Payout released"); }));
       if (s === "disputed") {
         row.appendChild(btn("Refund buyer", "light", function () { if (confirm("Refund the buyer?")) act("admin_resolve", { p_order: o.id, p_refund: true }, "Refunded"); }));
@@ -130,15 +131,30 @@
     box.innerHTML = ""; a.forEach(function (o) { box.appendChild(card(o)); });
   }
 
+  function place() {
+    var s = D.querySelector(".search"), i = s && s.querySelector("input"), st = fab.style;
+    if (s && i) {
+      if (fab.parentNode !== s) {
+        s.style.display = "flex"; s.style.alignItems = "center"; s.style.gap = "8px";
+        i.style.flex = "1 1 auto"; i.style.minWidth = "0";
+        s.appendChild(fab);
+      }
+      var h = i.offsetHeight || 40;
+      Object.assign(st, { position: "static", left: "", bottom: "", zIndex: "", flex: "none", height: h + "px", padding: "0 14px", border: "1px solid #7a3a50", borderRadius: Math.round(h / 2) + "px", background: "#fff", color: "#7a3a50", font: "600 13px system-ui", cursor: "pointer", whiteSpace: "nowrap" });
+    } else {
+      if (fab.parentNode !== D.body) D.body.appendChild(fab);
+      Object.assign(st, { position: "fixed", left: "14px", bottom: "14px", zIndex: "9000", height: "", padding: "10px 16px", border: "1px solid #7a3a50", borderRadius: "22px", background: "#fff", color: "#7a3a50", font: "600 14px system-ui", cursor: "pointer", flex: "none" });
+    }
+  }
   async function badge() {
     var u = null; try { u = await who(); } catch (e) {}
     if (!u) { if (fab) fab.style.display = "none"; return; }
     if (!fab) {
       fab = D.createElement("button");
-      fab.style.cssText = "position:fixed;left:14px;bottom:14px;z-index:9000;padding:10px 16px;border:1px solid #7a3a50;border-radius:22px;background:#fff;color:#7a3a50;font:600 14px system-ui;cursor:pointer";
-      fab.onclick = list; D.body.appendChild(fab);
+      
+      fab.onclick = list;
     }
-    fab.style.display = "";
+    place(); fab.style.display = "";
     var r = await sb.from("orders").select("buyer_id,seller_id,status").limit(200), n = 0;
     (r.data || []).forEach(function (o) {
       var s = o.status;
@@ -148,6 +164,7 @@
     });
     fab.textContent = n ? "Orders (" + n + ")" : "Orders";
   }
+  window.addEventListener("resize", function () { if (fab) place(); });
   setTimeout(badge, 3000);
   setInterval(function () { if (!D.hidden) badge(); }, 30000);
 })();
