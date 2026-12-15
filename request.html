@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request SABA access</title>
+<style>
+body{margin:0;font:16px system-ui,Arial,sans-serif;background:#fffdfa;color:#2a1a22}
+main{max-width:360px;margin:0 auto;padding:24px 16px}
+form{display:flex;flex-direction:column;gap:10px}
+input,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #ccc}
+button{background:#7a3a50;color:#fff;border:0;cursor:pointer}
+#m{min-height:22px;font-size:14px}
+</style></head><body><main>
+<h2>Request access</h2>
+<p>Send your details. The admin will contact you with a login.</p>
+<form id="f">
+<input id="n" placeholder="Full name" required>
+<input id="e" type="email" placeholder="Email" required>
+<input id="p" type="tel" placeholder="Phone (09...)" required>
+<button>Send request</button>
+</form>
+<p id="m"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = supabase.createClient("https://dzdrtnvxcezlauaoxpll.supabase.co", "sb_publishable_aprl81kGxx0IVryG2dp4Wg_F0KZMpVP");
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault();
+  const m = document.getElementById("m"); m.style.color = "#555"; m.textContent = "Sending...";
+  const r = await sb.rpc("request_access", { p_name: n.value, p_email: document.getElementById("e").value, p_phone: p.value });
+  if (r.error) { m.style.color = "#b71c1c"; m.textContent = r.error.message; return; }
+  m.style.color = "#1b5e20"; m.textContent = "Request sent. Wait for the admin to contact you."; e.target.reset();
+};
+</script></body></html>

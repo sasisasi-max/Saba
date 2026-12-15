@@ -34,7 +34,8 @@ form{display:flex;flex-direction:column;gap:8px;max-width:320px}
     <button class="light" id="lockAll" type="button">Ban all</button>
     <button class="light" id="unlockAll" type="button">Unban all</button>
   </div>
-  <div class="bar"><button class="light" id="newPin" type="button">New PIN</button></div><div id="list"></div>
+  <h2 style="font-size:16px;margin:12px 0 4px">Access requests</h2><div id="reqs"></div>
+<div class="bar"><button class="light" id="newPin" type="button">New PIN</button></div><div id="list"></div>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -53,7 +54,7 @@ async function boot() {
   me = session.user.id;
   const a = await sb.rpc("is_admin");
   if (a.error || a.data !== true) { show("login"); return msg("This account is not an admin."); }
-  msg(""); show("app"); load();
+  msg(""); show("app"); load(); loadReqs();
 }
 async function load() {
   const r = await sb.from("profiles").select("id,full_name,email,phone,role,banned,created_at").order("created_at", { ascending: false });
@@ -104,5 +105,42 @@ $("#login").onsubmit = async e => {
   boot();
 };
 $("#newPin").onclick = async () => { const n = prompt("How many people can use this PIN?", "1"); if (!n) return; const r = await sb.rpc("admin_new_pin", { p_uses: Number(n) }); msg(r.error ? r.error.message : "New PIN: " + r.data); };
+const pw = {};
+async function loadReqs() {
+  const r = await sb.from("access_requests").select("*").order("created_at", { ascending: false });
+  const box = $("#reqs"); box.textContent = "";
+  if (r.error) return msg(r.error.message);
+  const a = (r.data || []).filter(x => x.status === "pending" || pw[x.id]);
+  if (!a.length) { box.textContent = "No requests."; return; }
+  a.forEach(x => {
+    const d = document.createElement("div"); d.className = "row";
+    const i = document.createElement("div"); i.className = "info";
+    const n = document.createElement("b"); n.textContent = x.name + (x.phone ? " · " + x.phone : "");
+    const e = document.createElement("span"); e.textContent = x.email;
+    i.append(n, e);
+    if (pw[x.id]) {
+      const p = document.createElement("span");
+      p.style.cssText = "opacity:1;font-weight:700;color:#1b5e20;font-size:14px;user-select:all";
+      p.textContent = "Temporary password: " + pw[x.id];
+      i.append(p);
+    }
+    d.append(i);
+    const ok = document.createElement("button");
+    ok.textContent = pw[x.id] ? "Done" : "Approve";
+    ok.onclick = async () => {
+      if (pw[x.id]) { delete pw[x.id]; return loadReqs(); }
+      const q = await sb.rpc("admin_approve", { p_request: x.id });
+      if (q.error) return msg(q.error.message);
+      pw[x.id] = q.data; msg(""); loadReqs(); load();
+    };
+    d.append(ok);
+    if (!pw[x.id]) {
+      const no = document.createElement("button"); no.className = "red"; no.textContent = "Reject";
+      no.onclick = async () => { await sb.from("access_requests").delete().eq("id", x.id); loadReqs(); };
+      d.append(no);
+    }
+    box.append(d);
+  });
+}
 boot();
 </script></body></html>
