@@ -3,6 +3,7 @@
   var D = document, cur = null, chan = null, fab = null;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function say(m) { try { toast(m); } catch (e) { alert(m); } }
+  function setTick(t, r) { t.textContent = r ? "✓✓" : "✓"; t.style.color = r ? "#4fc3f7" : "inherit"; }
   async function me() { var r = await sb.auth.getUser(); return r.data && r.data.user ? r.data.user : null; }
 
   function close() {
@@ -26,26 +27,27 @@
     var o = box('<div id="chatList" style="flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px"></div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #eee"><input id="chatIn" maxlength="1000" placeholder="Write a message" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:10px;font:inherit"><button id="chatSend" style="padding:10px 16px;border:0;border-radius:10px;background:#111;color:#fff;font:inherit;cursor:pointer">Send</button></div>');
     cur = tid;
     o.querySelector("#chatTitle").textContent = title || "Chat";
-    var list = o.querySelector("#chatList"), seen = {};
+    var list = o.querySelector("#chatList"), seen = {}, ticks = {};
     function add(m) {
       if (!m || seen[m.id]) return; seen[m.id] = 1;
       var mine = m.sender_id === u.id, d = D.createElement("div");
       d.style.cssText = "max-width:78%;padding:8px 12px;border-radius:14px;word-break:break-word;" + (mine ? "align-self:flex-end;background:#111;color:#fff" : "align-self:flex-start;background:#eee");
-      d.innerHTML = esc(m.body) + '<div style="font-size:10px;opacity:.6;margin-top:2px">' + new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "</div>";
+      d.innerHTML = esc(m.body) + '<div style="font-size:10px;opacity:.7;margin-top:2px">' + new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + (mine ? ' <span class="tk"></span>' : "") + "</div>";
+      var tk = d.querySelector(".tk"); if (tk) { ticks[m.id] = tk; setTick(tk, m.read_at); }
       list.appendChild(d); list.scrollTop = list.scrollHeight;
     }
-    var r = await sb.from("chat_messages").select("id,sender_id,body,created_at").eq("thread_id", tid).order("created_at");
+    var r = await sb.from("chat_messages").select("id,sender_id,body,created_at,read_at").eq("thread_id", tid).order("created_at");
     (r.data || []).forEach(add);
-    sb.rpc("chat_read", { p_thread: tid });
+    await sb.rpc("chat_read", { p_thread: tid }); badge();
     chan = sb.channel("chat-" + tid).on("postgres_changes",
       { event: "INSERT", schema: "public", table: "chat_messages", filter: "thread_id=eq." + tid },
-      function (p) { add(p.new); if (p.new.sender_id !== u.id) sb.rpc("chat_read", { p_thread: tid }); }).subscribe();
+      function (p) { add(p.new); if (p.new.sender_id !== u.id) sb.rpc("chat_read", { p_thread: tid }); }).on("postgres_changes", { event: "UPDATE", schema: "public", table: "chat_messages", filter: "thread_id=eq." + tid }, function (p) { var t = ticks[p.new.id]; if (t) setTick(t, p.new.read_at); }).subscribe();
     var inp = o.querySelector("#chatIn"), btn = o.querySelector("#chatSend");
     async function send() {
       var t = inp.value.trim(); if (!t) return;
       if (typeof tgGate === "function" && !(await tgGate())) return say("Verify with Telegram to chat.");
       btn.disabled = true;
-      var x = await sb.from("chat_messages").insert({ thread_id: tid, body: t }).select("id,sender_id,body,created_at").single();
+      var x = await sb.from("chat_messages").insert({ thread_id: tid, body: t }).select("id,sender_id,body,created_at,read_at").single();
       btn.disabled = false;
       if (x.error) return say(/row-level|policy/i.test(x.error.message) ? "Verify with Telegram to chat." : x.error.message);
       inp.value = ""; add(x.data);
