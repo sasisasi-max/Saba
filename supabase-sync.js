@@ -31,7 +31,7 @@ async function loadAll() {
   products = data.map(r => ({
     id: Number(r.id), name: r.name, cat: r.category, price: Number(r.price),
     img: r.photos[0], imgs: r.photos, tag: "SELLER LISTING", seller: r.seller_name || "Seller",
-    owner: r.seller_id === myId ? user.email : r.seller_id, status: r.status, desc: r.description
+    owner: r.seller_id === myId ? user.email : r.seller_id, status: r.status, desc: r.description, phone: r.seller_phone || ""
   })).concat(seed);
   applyRole(); render();
 }
