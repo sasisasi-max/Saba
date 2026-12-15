@@ -172,3 +172,20 @@
   setTimeout(badge, 3000);
   setInterval(function () { if (!D.hidden) badge(); }, 30000);
 })();
+
+/* autoTrack: automatic tracking number */
+(function () {
+  var realPrompt = window.prompt;
+  window.prompt = function (msg, def) {
+    if (/^Tracking note/i.test(String(msg || ""))) {
+      if (!confirm("Mark this order as shipped?")) return null;
+      var id = "";
+      try {
+        var a = new Uint8Array(4); crypto.getRandomValues(a);
+        id = Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("").toUpperCase();
+      } catch (e) { id = Date.now().toString(36).toUpperCase(); }
+      return "TRK-" + id + " · shipped " + new Date().toLocaleDateString();
+    }
+    return realPrompt.apply(this, arguments);
+  };
+})();
