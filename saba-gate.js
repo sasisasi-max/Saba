@@ -12,7 +12,7 @@
     var g = D.createElement("div"); g.id = "gate";
     g.style.cssText = "visibility:visible;position:fixed;inset:0;z-index:100000;background:#fffdfa;color:#2a1a22;display:flex;align-items:center;justify-content:center;padding:24px;font:16px system-ui,Arial,sans-serif";
     g.innerHTML = '<form id="gForm" style="width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px;text-align:center">' +
-      '<div style="font-size:34px;letter-spacing:.2em;font-weight:700;color:#7a3a50">SABA<div style="font-size:18px;letter-spacing:.3em;font-weight:600;opacity:.85;margin-top:2px">ሳባ</div></div>' +
+      '<div style="font-size:34px;letter-spacing:.2em;font-weight:700;color:#7a3a50">SABA <span style="font-family:Noto Sans Ethiopic,Abyssinica SIL,Nyala,sans-serif;font-size:1.08em;letter-spacing:.06em">ሳባ</span></div>' +
       '<p style="margin:0 0 6px;font-size:14px;opacity:.75">This app is locked. Log in with the login the admin gave you.</p>' +
       '<input id="gEm" type="email" placeholder="Email" required autocomplete="username" style="' + INP + '">' +
       '<input id="gPw" type="password" placeholder="Password" required autocomplete="current-password" style="' + INP + '">' +
