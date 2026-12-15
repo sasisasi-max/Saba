@@ -45,7 +45,7 @@ const SUPABASE_URL = "https://dzdrtnvxcezlauaoxpll.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aprl81kGxx0IVryG2dp4Wg_F0KZMpVP";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
-let me = null, rows = [];
+let me = null, rows = [], tp = {};
 function msg(t) { $("#msg").textContent = t || ""; }
 function show(w) { $("#login").hidden = w !== "login"; $("#app").hidden = w !== "app"; }
 
@@ -60,7 +60,10 @@ async function boot() {
 async function load() {
   const r = await sb.from("profiles").select("id,full_name,email,phone,role,banned,created_at").order("created_at", { ascending: false });
   if (r.error) return msg(r.error.message);
-  rows = r.data || []; render();
+  rows = r.data || [];
+  const t = await sb.from("temp_passwords").select("user_id,pw"); tp = {};
+  (t.data || []).forEach(z => { tp[z.user_id] = z.pw; });
+  render();
 }
 function render() {
   const q = $("#q").value.trim().toLowerCase(), box = $("#list");
@@ -71,6 +74,12 @@ function render() {
     const n = document.createElement("b"); n.textContent = x.full_name || "(no name)";
     const e = document.createElement("span"); e.textContent = (x.email || "") + (x.phone ? " · " + x.phone : "");
     i.append(n, e);
+    if (x.role !== "admin") {
+      const pl = document.createElement("span");
+      pl.style.cssText = "opacity:1;font-size:13px;font-weight:700;user-select:all;color:" + (tp[x.id] ? "#1b5e20" : "#888");
+      pl.textContent = tp[x.id] ? "Password: " + tp[x.id] : "Password: not set (press Reset)";
+      i.append(pl);
+    }
     const bg = document.createElement("span"); bg.className = "badge" + (x.banned ? " l" : ""); bg.textContent = x.banned ? "Banned" : "Active";
     d.append(i, bg);
     if (x.id !== me && x.role !== "admin") {
@@ -78,6 +87,14 @@ function render() {
       b.className = x.banned ? "light" : "red"; b.textContent = x.banned ? "Unban" : "Ban";
       b.onclick = () => setLock(x.id, !x.banned);
       d.append(b);
+      const rs = document.createElement("button"); rs.className = "light"; rs.textContent = "Reset";
+      rs.onclick = async () => {
+        if (!confirm("Set a new temporary password for " + x.email + "?")) return;
+        const q = await sb.rpc("admin_reset_password", { p_user: x.id });
+        if (q.error) return msg(q.error.message);
+        msg(""); load();
+      };
+      d.append(rs);
     }
     box.append(d);
   });
