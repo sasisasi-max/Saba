@@ -128,6 +128,7 @@
     if (!(await who())) return say("Sign in to see your orders.");
     openModal("My orders", '<div id="ordBox"><p class="smallnote">Loading...</p></div>');
     var box = D.getElementById("ordBox");
+    if (window.sabaBookings) { var bk = D.createElement("div"); box.parentNode.insertBefore(bk, box); window.sabaBookings(bk); }
     var r = await sb.from("orders").select("id,code,buyer_id,seller_id,status,total,ship_name,ship_phone,ship_address,pay_ref,pay_proof,track_note,payout_ref,created_at,order_items(name,price,qty),order_events(status,note,at)").order("created_at", { ascending: false }).limit(60);
     if (r.error) { box.textContent = r.error.message; return; }
     var a = r.data || [];
@@ -166,6 +167,7 @@
       else if (o.seller_id === u && s === "paid_held") n++;
       else if (admin && (s === "payment_review" || s === "delivered" || s === "disputed")) n++;
     });
+    if (window.sabaBookingCount) { try { n += await window.sabaBookingCount(); } catch (e) {} }
     fab.textContent = n ? "Orders (" + n + ")" : "Orders";
   }
   window.addEventListener("resize", function () { if (fab) place(); });
