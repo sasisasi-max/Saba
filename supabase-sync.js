@@ -31,7 +31,7 @@ async function loadAll() {
   products = data.map(r => ({
     id: Number(r.id), name: r.name, cat: r.category, price: Number(r.price),
     img: r.photos[0], imgs: r.photos, tag: "SELLER LISTING", seller: r.seller_name || "Seller",
-    owner: r.seller_id === myId ? user.email : r.seller_id, status: r.status, desc: r.description, avatar: r.seller_avatar || "", addr: r.seller_address || "", store: r.store_no || "", lat: r.seller_lat, lng: r.seller_lng, phone: r.seller_phone || ""
+    owner: r.seller_id === myId ? user.email : r.seller_id, status: r.status, desc: r.description, avatar: r.seller_avatar || "", delivery: !!r.delivery, dfee: Number(r.delivery_fee) || 0, addr: r.seller_address || "", store: r.store_no || "", lat: r.seller_lat, lng: r.seller_lng, phone: r.seller_phone || ""
   })).concat(seed);
   applyRole(); render();
 }
@@ -162,7 +162,7 @@ async function submitListing(e) {
       urls.push(sb.storage.from("listing-photos").getPublicUrl(path).data.publicUrl);
     }
     const ins = await sb.from("listings").insert({ seller_id: myId, name: f.get("name"), category: f.get("cat"),
-      price: Number(f.get("price")), description: f.get("desc"), photos: urls, seller_address: (f.get("addr") || "").trim() || null, store_no: (f.get("store") || "").trim() || null, seller_lat: f.get("lat") ? Number(f.get("lat")) : null, seller_lng: f.get("lng") ? Number(f.get("lng")) : null }).select().single();
+      price: Number(f.get("price")), description: f.get("desc"), photos: urls, delivery: f.get("delivery") === "yes", delivery_fee: f.get("delivery") === "yes" ? Math.max(0, Number(f.get("dfee")) || 0) : 0, seller_address: (f.get("addr") || "").trim() || null, store_no: (f.get("store") || "").trim() || null, seller_lat: f.get("lat") ? Number(f.get("lat")) : null, seller_lng: f.get("lng") ? Number(f.get("lng")) : null }).select().single();
     if (ins.error) throw ins.error;
     await loadAll(); payModal(Number(ins.data.id));
   } catch (err) { toast(err.message || "Could not save the listing."); }
