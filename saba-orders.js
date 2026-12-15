@@ -103,7 +103,7 @@
       if (s === "shipped") row.appendChild(btn("I received my order", "", function () { if (confirm("Confirm you received the item?")) act("order_confirm", { p_order: o.id }, "Delivery confirmed"); }));
       if (s === "paid_held" || s === "shipped" || s === "delivered") row.appendChild(btn("Report a problem", "light", function () { var t = prompt("What is the problem?"); if (t) act("order_dispute", { p_order: o.id, p_reason: t }, "Dispute opened"); }));
     }
-    if (mineS && s === "paid_held") row.appendChild(btn("Mark as shipped", "", function () { var t = prompt("Tracking note (courier, number, date):", ""); if (t !== null) act("order_ship", { p_order: o.id, p_track: t }, "Marked as shipped"); }));
+    if (mineS && s === "paid_held") row.appendChild(btn("Mark as shipped", "", function () { if (confirm("Mark this order as shipped?")) act("order_ship", { p_order: o.id, p_track: "TRK-" + String(o.code).replace(/^SB-/, "") + " · shipped " + new Date().toLocaleDateString() }, "Marked as shipped. Tracking number created."); }));
     if (admin) {
       if (s === "payment_review") {
         row.insertAdjacentHTML("beforeend", '<div class="smallnote">Transaction: <b>' + esc(o.pay_ref) + "</b></div>");
