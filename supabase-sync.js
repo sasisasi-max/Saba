@@ -31,7 +31,7 @@ async function loadAll() {
   products = data.map(r => ({
     id: Number(r.id), name: r.name, cat: r.category, price: Number(r.price),
     img: r.photos[0], imgs: r.photos, tag: "SELLER LISTING", seller: r.seller_name || "Seller",
-    owner: r.seller_id === myId ? user.email : r.seller_id, status: r.status, desc: r.description, phone: r.seller_phone || ""
+    owner: r.seller_id === myId ? user.email : r.seller_id, status: r.status, desc: r.description, avatar: r.seller_avatar || "", addr: r.seller_address || "", store: r.store_no || "", lat: r.seller_lat, lng: r.seller_lng, phone: r.seller_phone || ""
   })).concat(seed);
   applyRole(); render();
 }
@@ -67,6 +67,7 @@ function accountModal(message = "") {
   openModal("Your SABA account", `${message ? `<p class="smallnote">${esc(message)}</p>` : ""}
   ${user ? `<p>Signed in as <b>${esc(user.email)}</b></p>
     <form id="phoneForm"><div class="label">Phone number</div><input class="field" name="phone" value="${esc(user.phone)}" placeholder="09..." required><button class="btn">Save phone number</button></form>
+    <div class="label" style="margin-top:12px">Profile picture</div><div style="display:flex;align-items:center;gap:12px"><img id="avPrev" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#ddd"><input type="file" id="avFile" accept="image/*"></div>
     <button class="btn light" id="outBtn" style="margin-top:12px">Sign out</button>`
   : `<form id="authForm"><div class="label">Your name (new accounts)</div><input class="field" name="name" placeholder="Full name">
     <div class="label">Phone number (new accounts)</div><input class="field" name="phone" placeholder="09...">
@@ -76,6 +77,23 @@ function accountModal(message = "") {
   <button class="btn light" style="margin-top:12px" onclick="closeModal();showDashboard()">Open seller tools</button>`);
   if (user) {
     $("outBtn").onclick = async () => { await sb.auth.signOut(); closeModal(); await loadAll(); toast("Signed out"); };
+    const av = $("avFile");
+    if (av) {
+      sb.from("profiles").select("avatar_url").eq("id", myId).single().then(function (r) { if (r.data && r.data.avatar_url) $("avPrev").src = r.data.avatar_url; });
+      av.onchange = async function () {
+        const file = av.files[0]; if (!file) return;
+        try {
+          const blob = await (await fetch(await shrink(file, 400))).blob();
+          const path = myId + "/avatar-" + Date.now() + ".jpg";
+          const up = await sb.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg" });
+          if (up.error) throw up.error;
+          const url = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+          const u2 = await sb.from("profiles").update({ avatar_url: url }).eq("id", myId);
+          if (u2.error) throw u2.error;
+          $("avPrev").src = url; toast("Profile picture saved"); await loadAll();
+        } catch (err) { toast(err.message || "Could not save the picture."); }
+      };
+    }
     $("phoneForm").onsubmit = async e => {
       e.preventDefault();
       const r = await sb.from("profiles").update({ phone: new FormData(e.target).get("phone") }).eq("id", myId);
@@ -144,7 +162,7 @@ async function submitListing(e) {
       urls.push(sb.storage.from("listing-photos").getPublicUrl(path).data.publicUrl);
     }
     const ins = await sb.from("listings").insert({ seller_id: myId, name: f.get("name"), category: f.get("cat"),
-      price: Number(f.get("price")), description: f.get("desc"), photos: urls }).select().single();
+      price: Number(f.get("price")), description: f.get("desc"), photos: urls, seller_address: (f.get("addr") || "").trim() || null, store_no: (f.get("store") || "").trim() || null, seller_lat: f.get("lat") ? Number(f.get("lat")) : null, seller_lng: f.get("lng") ? Number(f.get("lng")) : null }).select().single();
     if (ins.error) throw ins.error;
     await loadAll(); payModal(Number(ins.data.id));
   } catch (err) { toast(err.message || "Could not save the listing."); }
