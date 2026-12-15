@@ -87,13 +87,12 @@
     if (!u) { if (fab) fab.style.display = "none"; return; }
     if (!fab) {
       fab = D.createElement("button");
-      fab.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9000;padding:10px 16px;border:0;border-radius:22px;background:#111;color:#fff;font:600 14px system-ui;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)";
+      fab.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9000;padding:10px 16px;border:0;border-radius:22px;background:rgba(255,105,180,.45);color:#7a1038;border:1px solid rgba(255,105,180,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:600 14px system-ui;cursor:pointer";
       fab.onclick = inbox; D.body.appendChild(fab);
     }
-    fab.style.display = "";
     var r = await sb.rpc("chat_inbox"), n = 0;
     (r.data || []).forEach(function (t) { n += Number(t.unread) || 0; });
-    fab.textContent = n ? "Messages (" + n + ")" : "Messages";
+    fab.textContent = "Messages (" + n + ")"; fab.style.display = n ? "" : "none";
   }
   setTimeout(badge, 2500);
   setInterval(function () { if (!D.hidden && !cur) badge(); }, 20000);
