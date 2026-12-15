@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="color-scheme" content="light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -38,6 +39,13 @@ code{background:var(--bg);padding:1px 6px;border-radius:5px}
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <meta name="apple-mobile-web-app-title" content="SABA">
+<style id="admin-light">
+:root{color-scheme:light!important}
+html body{background:#fffdfa!important;color:#2a1a22!important}
+html body .card{background:#fff!important;color:#2a1a22!important;border-color:#eadfe3!important}
+html body input,html body select,html body textarea{background:#fff!important;color:#2a1a22!important;border:1px solid #ccc!important}
+html body .mute{color:#6b5a62!important}
+</style>
 </head>
 <body>
 <div class="brand-strip" style="text-align:center;padding:6px;font:600 13px system-ui,Arial,sans-serif;letter-spacing:.15em;color:#7a3a50">SABA · ሳባ</div>
@@ -224,5 +232,8 @@ if (SUPABASE_URL.startsWith("PASTE") || SUPABASE_KEY.startsWith("PASTE")) {
 (function(){var o=document.getElementById("out");if(!o)return;var a=document.createElement("a");a.id="testersLink";a.href="testers.html";a.textContent="Testers";a.className=o.className;a.style.cssText="text-decoration:none;display:inline-block;margin-right:8px;text-align:center";o.parentNode.insertBefore(a,o);})();
 </script>
 <script src="saba-eye.js?v=1" defer></script>
+<script>
+(function(){var o=document.getElementById("out");if(!o||document.getElementById("payLink"))return;var a=document.createElement("a");a.id="payLink";a.href="payments.html";a.textContent="Payments";a.className=o.className;a.style.cssText="text-decoration:none;display:inline-block;margin-right:8px;text-align:center";o.parentNode.insertBefore(a,o);})();
+</script>
 </body>
 </html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>SABA payments</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;font:15px system-ui,Arial,sans-serif;background:#fffdfa;color:#2a1a22}
+main{max-width:760px;margin:0 auto;padding:14px}
+a.back{font-size:13px;color:#7a3a50;text-decoration:none}
+h1{font-size:20px;margin:6px 0 10px}
+input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;color:#2a1a22}
+button{cursor:pointer;background:#7a3a50;color:#fff;border:0}
+button.light{background:#fff;color:#7a3a50;border:1px solid #7a3a50}
+button.red{background:#c0392b}
+form{display:flex;flex-direction:column;gap:8px;max-width:320px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.tabs button{background:#fff;color:#7a3a50;border:1px solid #7a3a50}
+.tabs button.on{background:#7a3a50;color:#fff}
+.card{background:#fff;border:1px solid #eadfe3;border-radius:10px;padding:12px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.st{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:#f3e6ea;color:#7a3a50;white-space:nowrap}
+.mute{font-size:13px;opacity:.8;margin:4px 0}
+.acts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+#msg{min-height:20px;padding:4px 0;color:#b71c1c}
+</style></head><body><main>
+<a class="back" href="admin.html">← Admin</a>
+<h1>SABA payments</h1>
+<div id="msg"></div>
+<form id="login" hidden>
+  <input id="em" type="email" placeholder="Admin email" required>
+  <input id="pw" type="password" placeholder="Password" required>
+  <button>Log in</button>
+</form>
+<div id="app" hidden><div class="tabs" id="tabs"></div><div id="list"></div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://dzdrtnvxcezlauaoxpll.supabase.co";
+const SUPABASE_KEY = "sb_publishable_aprl81kGxx0IVryG2dp4Wg_F0KZMpVP";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = s => document.querySelector(s);
+const LBL = { pending_payment: "Awaiting payment", payment_review: "Payment to verify", paid_held: "Paid, seller preparing", shipped: "Shipped", delivered: "Delivered, payout due", released: "Completed", cancelled: "Cancelled", disputed: "Dispute", refunded: "Refunded" };
+const TABS = [
+  ["verify", "To verify", o => o.status === "payment_review"],
+  ["payout", "Payout due", o => o.status === "delivered"],
+  ["dispute", "Disputes", o => o.status === "disputed"],
+  ["all", "All", () => true]
+];
+let rows = [], people = {}, tab = "verify";
+
+function msg(t, ok) { const m = $("#msg"); m.textContent = t || ""; m.style.color = ok ? "#1b5e20" : "#b71c1c"; }
+function show(w) { $("#login").hidden = w !== "login"; $("#app").hidden = w !== "app"; }
+function money(n) { return Number(n).toLocaleString() + " ETB"; }
+function who(id) { const p = people[id] || {}; return (p.full_name || p.email || "Unknown") + (p.phone ? " · " + p.phone : ""); }
+function add(parent, tag, text, cls) { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; parent.appendChild(e); return e; }
+function btn(parent, label, cls, fn) { const b = add(parent, "button", label, cls); b.type = "button"; b.onclick = fn; return b; }
+async function call(fn, args, ok) {
+  const r = await sb.rpc(fn, args);
+  if (r.error) return msg(r.error.message);
+  msg(ok, true); load();
+}
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return show("login");
+  const a = await sb.rpc("is_admin");
+  if (a.error || a.data !== true) { show("login"); return msg("This account is not an admin."); }
+  msg(""); show("app"); load();
+}
+async function load() {
+  const r = await sb.from("orders").select("id,code,buyer_id,seller_id,status,total,ship_name,ship_phone,pay_ref,pay_proof,track_note,payout_ref,created_at,order_items(name,qty),order_events(status,note,at)").order("created_at", { ascending: false }).limit(200);
+  if (r.error) return msg(r.error.message);
+  rows = r.data || [];
+  const ids = [...new Set(rows.flatMap(o => [o.buyer_id, o.seller_id]))];
+  people = {};
+  if (ids.length) {
+    const p = await sb.from("profiles").select("id,full_name,phone,email").in("id", ids);
+    (p.data || []).forEach(x => { people[x.id] = x; });
+  }
+  render();
+}
+function render() {
+  const tabs = $("#tabs"); tabs.textContent = "";
+  TABS.forEach(t => {
+    const n = rows.filter(t[2]).length;
+    const b = btn(tabs, t[1] + (t[0] !== "all" ? " (" + n + ")" : ""), t[0] === tab ? "on" : "", () => { tab = t[0]; render(); });
+    b.style.cssText = "";
+  });
+  const box = $("#list"); box.textContent = "";
+  const f = TABS.find(t => t[0] === tab)[2];
+  const a = rows.filter(f);
+  if (!a.length) { add(box, "p", "Nothing here.", "mute"); return; }
+  a.forEach(o => box.appendChild(card(o)));
+}
+function card(o) {
+  const d = document.createElement("div"); d.className = "card";
+  const top = add(d, "div", "", "top");
+  add(top, "b", o.code);
+  add(top, "span", LBL[o.status] || o.status, "st");
+  add(d, "div", "Total: " + money(o.total) + " · " + new Date(o.created_at).toLocaleDateString(), "mute");
+  add(d, "div", "Buyer: " + who(o.buyer_id), "mute");
+  add(d, "div", "Seller: " + who(o.seller_id), "mute");
+  add(d, "div", (o.order_items || []).map(i => i.name + " × " + i.qty).join(", "), "mute");
+  const acts = add(d, "div", "", "acts");
+  if (o.status === "payment_review") {
+    add(d, "div", "Transaction number: " + o.pay_ref, "mute").style.fontWeight = "600";
+    add(d, "div", "Check that " + money(o.total) + " arrived in the SABA Telebirr or CBE account with this number.", "mute");
+    btn(acts, "View proof", "light", async () => {
+      const u = await sb.storage.from("order-proofs").createSignedUrl(o.pay_proof, 300);
+      if (u.data) window.open(u.data.signedUrl, "_blank"); else msg("Could not open the proof.");
+    });
+    btn(acts, "Payment received ✓", "", () => { if (confirm("Confirm that " + money(o.total) + " arrived?")) call("admin_confirm_payment", { p_order: o.id, p_ok: true }, "Payment confirmed. The seller can ship now."); });
+    btn(acts, "Reject", "red", () => { const t = prompt("Reason:", "Payment not found"); if (t !== null) call("admin_confirm_payment", { p_order: o.id, p_ok: false, p_note: t }, "Payment rejected."); });
+  }
+  if (o.status === "delivered") {
+    add(d, "div", "Buyer confirmed receiving the order. Send " + money(o.total) + " to the seller: " + who(o.seller_id), "mute").style.fontWeight = "600";
+    btn(acts, "Payout sent", "", () => {
+      const ref = prompt("Telebirr or CBE reference of your payout to the seller:");
+      if (ref && ref.trim().length >= 4) call("admin_release", { p_order: o.id, p_ref: ref.trim() }, "Payout recorded. The seller can see it.");
+      else if (ref !== null) msg("Enter the payout reference.");
+    });
+  }
+  if (o.status === "disputed") {
+    const ev = (o.order_events || []).filter(e => e.status === "disputed").pop();
+    if (ev && ev.note) add(d, "div", "Buyer says: " + ev.note, "mute").style.fontWeight = "600";
+    btn(acts, "Refund buyer", "light", () => { if (confirm("Refund the buyer?")) call("admin_resolve", { p_order: o.id, p_refund: true }, "Marked as refunded. Send the money back to the buyer."); });
+    btn(acts, "Pay seller", "", () => { if (confirm("Close the dispute and pay the seller?")) call("admin_resolve", { p_order: o.id, p_refund: false }, "Dispute closed. Send the payout to the seller."); });
+  }
+  if (o.status === "released" && o.payout_ref) add(d, "div", "Payout reference: " + o.payout_ref, "mute");
+  return d;
+}
+$("#login").onsubmit = async e => {
+  e.preventDefault(); msg("");
+  const r = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+  if (r.error) return msg(r.error.message);
+  boot();
+};
+boot();
+</script></body></html>

@@ -89,6 +89,7 @@
     d.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(o.code) + '</b><span class="status">' + esc(L[s] || s) + '</span></div><div class="smallnote" style="margin:4px 0">' + items + "<br><b>" + fmt(o.total) + "</b></div>" + ev;
     if ((mineS || admin) && o.ship_address) d.insertAdjacentHTML("beforeend", '<div class="smallnote" style="margin-top:6px">Ship to: ' + esc(o.ship_name) + " · " + esc(o.ship_phone) + "<br>" + esc(o.ship_address) + "</div>");
     if (o.track_note) d.insertAdjacentHTML("beforeend", '<div class="smallnote">Tracking: ' + esc(o.track_note) + "</div>");
+    if (o.status === "released" && (mineS || admin)) d.insertAdjacentHTML("beforeend", '<div class="smallnote"><b>Payout sent to the seller</b>' + (o.payout_ref ? " · ref " + esc(o.payout_ref) : "") + "</div>");
     var row = D.createElement("div"); d.appendChild(row);
     if (mineB) {
       if (s === "pending_payment") {
@@ -124,7 +125,7 @@
     if (!(await who())) return say("Sign in to see your orders.");
     openModal("My orders", '<div id="ordBox"><p class="smallnote">Loading...</p></div>');
     var box = D.getElementById("ordBox");
-    var r = await sb.from("orders").select("id,code,buyer_id,seller_id,status,total,ship_name,ship_phone,ship_address,pay_ref,pay_proof,track_note,created_at,order_items(name,price,qty),order_events(status,note,at)").order("created_at", { ascending: false }).limit(60);
+    var r = await sb.from("orders").select("id,code,buyer_id,seller_id,status,total,ship_name,ship_phone,ship_address,pay_ref,pay_proof,track_note,payout_ref,created_at,order_items(name,price,qty),order_events(status,note,at)").order("created_at", { ascending: false }).limit(60);
     if (r.error) { box.textContent = r.error.message; return; }
     var a = r.data || [];
     if (!a.length) { box.innerHTML = '<p class="smallnote">No orders yet.</p>'; return; }
