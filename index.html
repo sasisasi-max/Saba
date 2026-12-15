@@ -143,6 +143,33 @@ html body .qty button{min-width:36px!important;height:36px!important;padding:0 1
 html body .qty button:last-child{min-width:0!important;height:auto!important;font-size:12px!important;font-weight:600!important;border:0!important;background:none!important;text-decoration:underline;padding:4px!important}
 </style>
 <style id="light-only">:root{color-scheme:only light}</style>
+<style id="pro-header">
+/* logo and motto share one left edge */
+html body .header a[aria-label="SABA home"]{display:inline-block;text-align:left}
+html body .header .logo,html body .footer .logo{text-align:left!important;letter-spacing:.02em!important;margin:0!important}
+html body .header .sublogo,html body .footer .sublogo{text-align:left!important;margin:2px 0 0 0!important;padding:0!important;letter-spacing:.06em!important;display:block}
+/* right side, left to right: wish, avatar, account, bag, dark mode, language (language at the right edge) */
+html body .head-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;min-width:0}
+html body .head-actions #wishBtn{order:0!important}
+html body .head-actions #hdrAvatar{order:1!important;width:39px!important;height:39px!important;min-width:39px!important;max-width:39px!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important;margin:0 4px 0 0!important}
+html body .head-actions #accountBtn{order:2!important}
+html body .head-actions #cartBtn{order:3!important}
+html body .head-actions #themeBtn{order:4!important}
+html body .head-actions #language{order:5!important}
+/* no sideways movement */
+html,body{max-width:100%;overflow-x:hidden}
+.header,.headrow{max-width:100vw}
+@media(max-width:650px){
+html body .headrow{grid-template-columns:minmax(0,auto) minmax(0,1fr)!important;padding-left:3%!important;padding-right:3%!important}
+html body .head-actions{gap:4px!important;flex-wrap:nowrap!important}
+html body .head-actions .plain{padding:6px 3px!important;font-size:11px!important}
+html body .head-actions #language{max-width:62px!important}
+html body .head-actions #hdrAvatar{margin-right:2px!important}
+/* Orders button on the left of the search bar, gap 30% smaller (8px to 6px) */
+html body .search{gap:6px!important}
+html body .search>button{order:-1!important}
+}
+</style>
 </head>
 <body>
 <div class="promo">COMPLIMENTARY DELIVERY ON SELECT ORDERS · DISCOVER YOUR SABA</div>
