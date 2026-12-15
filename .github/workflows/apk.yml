@@ -1,0 +1,74 @@
+name: Build SABA APK
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/apk.yml"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build APK
+        run: |
+          set -e
+          W="$GITHUB_WORKSPACE"
+          mkdir -p /tmp/app/www && cd /tmp/app
+          echo '<!doctype html><meta charset="utf-8"><title>SABA</title><body style="background:#000;color:#fff;font:16px sans-serif;text-align:center;padding:40px">SABA</body>' > www/index.html
+          npm init -y >/dev/null
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 >/dev/null
+          cat > capacitor.config.json <<'CFG'
+          {
+            "appId": "com.saba.app",
+            "appName": "SABA",
+            "webDir": "www",
+            "backgroundColor": "#000000",
+            "server": {
+              "url": "https://sasisasi-max.github.io/Saba/",
+              "cleartext": false,
+              "allowNavigation": ["sasisasi-max.github.io", "*.supabase.co"]
+            }
+          }
+          CFG
+          npx cap add android
+          command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          R=android/app/src/main/res
+          convert "$W/icon-512.png" -resize 70% -background "#7a3a50" -gravity center -extent 512x512 /tmp/fg.png
+          for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
+            IFS=: read n a f <<< "$d"
+            mkdir -p $R/mipmap-$n
+            convert "$W/icon-512.png" -resize ${a}x${a} $R/mipmap-$n/ic_launcher.png
+            cp $R/mipmap-$n/ic_launcher.png $R/mipmap-$n/ic_launcher_round.png
+            convert /tmp/fg.png -resize ${f}x${f} $R/mipmap-$n/saba_fg.png
+          done
+          mkdir -p $R/mipmap-anydpi-v26 $R/values
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="saba_bg">#7a3a50</color></resources>\n' > $R/values/saba_icon.xml
+          cat > $R/mipmap-anydpi-v26/ic_launcher.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/saba_bg"/>
+            <foreground android:drawable="@mipmap/saba_fg"/>
+          </adaptive-icon>
+          XML
+          cp $R/mipmap-anydpi-v26/ic_launcher.xml $R/mipmap-anydpi-v26/ic_launcher_round.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$W/SABA.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SABA-apk
+          path: SABA.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete apk-latest -y --cleanup-tag || true
+          gh release create apk-latest SABA.apk --title "SABA APK" --notes "Latest Android build" --target ${{ github.sha }}
