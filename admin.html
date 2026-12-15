@@ -97,7 +97,6 @@ async function boot() {
     await sb.auth.signOut(); show("login");
     return msg("This account is not an admin.", true);
   }
-  if (!(await tgOk())) return;
   show("app"); load();
 }
 
