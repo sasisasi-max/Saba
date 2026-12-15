@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="color-scheme" content="only light">
 <meta name="color-scheme" content="light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +9,7 @@
 <title>SABA · ሳባ Admin</title>
 <style>
 :root{color-scheme:light dark;--bg:#f2f4f3;--card:#fff;--ink:#17211e;--mute:#5d6b66;--line:#d9e0dd;--accent:#1f5c4d;--ok:#1f7a4d;--bad:#b3392f;--warn:#8a6414}
-@media(prefers-color-scheme:dark){:root{--bg:#121a17;--card:#1b2622;--ink:#e9f0ed;--mute:#9aaba5;--line:#2c3a35;--accent:#6fcfb0;--ok:#62c48e;--bad:#ee7d73;--warn:#e2b75c}}
+@media not all{:root{--bg:#121a17;--card:#1b2622;--ink:#e9f0ed;--mute:#9aaba5;--line:#2c3a35;--accent:#6fcfb0;--ok:#62c48e;--bad:#ee7d73;--warn:#e2b75c}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 main{max-width:720px;margin:0 auto;padding:16px}
@@ -46,6 +47,7 @@ html body .card{background:#fff!important;color:#2a1a22!important;border-color:#
 html body input,html body select,html body textarea{background:#fff!important;color:#2a1a22!important;border:1px solid #ccc!important}
 html body .mute{color:#6b5a62!important}
 </style>
+<style id="light-only">:root{color-scheme:only light}</style>
 </head>
 <body>
 <div class="brand-strip" style="text-align:center;padding:6px;font:600 13px system-ui,Arial,sans-serif;letter-spacing:.15em;color:#7a3a50">SABA · ሳባ</div>
