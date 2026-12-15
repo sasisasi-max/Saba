@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SABA testers</title>
+<style>
+body{margin:0;font:15px system-ui,Arial,sans-serif;background:#fffdfa;color:#2a1a22}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:6px 0 12px}
+input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #ccc}
+button{cursor:pointer;background:#7a3a50;color:#fff;border:0}
+button.light{background:#fff;color:#7a3a50;border:1px solid #7a3a50}
+button.red{background:#c0392b}
+form{display:flex;flex-direction:column;gap:8px;max-width:320px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.info{flex:1;min-width:0}
+.info b,.info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info span{font-size:12px;opacity:.7}
+.badge{font-size:11px;padding:2px 8px;border-radius:10px;background:#e8f5e9;color:#1b5e20}
+.badge.l{background:#fdecea;color:#b71c1c}
+#msg{min-height:20px;padding:4px 0;color:#b71c1c}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.bar input{flex:1;min-width:140px}
+</style></head><body><main>
+<h1>SABA testers</h1>
+<div id="msg"></div>
+<form id="login" hidden>
+  <input id="em" type="email" placeholder="Admin email" required>
+  <input id="pw" type="password" placeholder="Password" required>
+  <button>Log in</button>
+</form>
+<div id="app" hidden>
+  <div class="bar">
+    <input id="q" placeholder="Search name, email or phone">
+    <button class="light" id="lockAll" type="button">Lock all</button>
+    <button class="light" id="unlockAll" type="button">Unlock all</button>
+  </div>
+  <div id="list"></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://dzdrtnvxcezlauaoxpll.supabase.co";
+const SUPABASE_KEY = "sb_publishable_aprl81kGxx0IVryG2dp4Wg_F0KZMpVP";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = s => document.querySelector(s);
+let me = null, rows = [];
+function msg(t) { $("#msg").textContent = t || ""; }
+function show(w) { $("#login").hidden = w !== "login"; $("#app").hidden = w !== "app"; }
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return show("login");
+  me = session.user.id;
+  const a = await sb.rpc("is_admin");
+  if (a.error || a.data !== true) { show("login"); return msg("This account is not an admin."); }
+  msg(""); show("app"); load();
+}
+async function load() {
+  const r = await sb.from("profiles").select("id,full_name,email,phone,role,locked,created_at").order("created_at", { ascending: false });
+  if (r.error) return msg(r.error.message);
+  rows = r.data || []; render();
+}
+function render() {
+  const q = $("#q").value.trim().toLowerCase(), box = $("#list");
+  box.textContent = "";
+  rows.filter(x => !q || [x.full_name, x.email, x.phone].join(" ").toLowerCase().indexOf(q) > -1).forEach(x => {
+    const d = document.createElement("div"); d.className = "row";
+    const i = document.createElement("div"); i.className = "info";
+    const n = document.createElement("b"); n.textContent = x.full_name || "(no name)";
+    const e = document.createElement("span"); e.textContent = (x.email || "") + (x.phone ? " · " + x.phone : "");
+    i.append(n, e);
+    const bg = document.createElement("span"); bg.className = "badge" + (x.locked ? " l" : ""); bg.textContent = x.locked ? "Locked" : "Active";
+    d.append(i, bg);
+    if (x.id !== me && x.role !== "admin") {
+      const b = document.createElement("button");
+      b.className = x.locked ? "light" : "red"; b.textContent = x.locked ? "Unlock" : "Lock";
+      b.onclick = () => setLock(x.id, !x.locked);
+      d.append(b);
+    }
+    box.append(d);
+  });
+  if (!box.children.length) box.textContent = "No accounts.";
+}
+async function setLock(id, v) {
+  const r = await sb.from("profiles").update({ locked: v }).eq("id", id);
+  if (r.error) return msg(r.error.message);
+  msg(""); load();
+}
+async function bulk(v) {
+  if (!confirm(v ? "Lock ALL non-admin accounts?" : "Unlock all accounts?")) return;
+  let q = sb.from("profiles").update({ locked: v }).eq("locked", !v);
+  if (v) q = q.or("role.is.null,role.neq.admin");
+  const r = await q;
+  if (r.error) return msg(r.error.message);
+  msg(""); load();
+}
+$("#q").oninput = render;
+$("#lockAll").onclick = () => bulk(true);
+$("#unlockAll").onclick = () => bulk(false);
+$("#login").onsubmit = async e => {
+  e.preventDefault(); msg("");
+  const r = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+  if (r.error) return msg(r.error.message);
+  boot();
+};
+boot();
+</script></body></html>
