@@ -72,3 +72,4 @@ jobs:
         run: |
           gh release delete apk-latest -y --cleanup-tag || true
           gh release create apk-latest SABA.apk --title "SABA APK" --notes "Latest Android build" --target ${{ github.sha }}
+# rebuild 1797340900
