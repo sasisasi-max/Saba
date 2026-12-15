@@ -31,10 +31,10 @@ form{display:flex;flex-direction:column;gap:8px;max-width:320px}
 <div id="app" hidden>
   <div class="bar">
     <input id="q" placeholder="Search name, email or phone">
-    <button class="light" id="lockAll" type="button">Lock all</button>
-    <button class="light" id="unlockAll" type="button">Unlock all</button>
+    <button class="light" id="lockAll" type="button">Ban all</button>
+    <button class="light" id="unlockAll" type="button">Unban all</button>
   </div>
-  <div id="list"></div>
+  <div class="bar"><button class="light" id="newPin" type="button">New PIN</button></div><div id="list"></div>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -56,7 +56,7 @@ async function boot() {
   msg(""); show("app"); load();
 }
 async function load() {
-  const r = await sb.from("profiles").select("id,full_name,email,phone,role,locked,created_at").order("created_at", { ascending: false });
+  const r = await sb.from("profiles").select("id,full_name,email,phone,role,banned,created_at").order("created_at", { ascending: false });
   if (r.error) return msg(r.error.message);
   rows = r.data || []; render();
 }
@@ -69,12 +69,12 @@ function render() {
     const n = document.createElement("b"); n.textContent = x.full_name || "(no name)";
     const e = document.createElement("span"); e.textContent = (x.email || "") + (x.phone ? " · " + x.phone : "");
     i.append(n, e);
-    const bg = document.createElement("span"); bg.className = "badge" + (x.locked ? " l" : ""); bg.textContent = x.locked ? "Locked" : "Active";
+    const bg = document.createElement("span"); bg.className = "badge" + (x.banned ? " l" : ""); bg.textContent = x.banned ? "Banned" : "Active";
     d.append(i, bg);
     if (x.id !== me && x.role !== "admin") {
       const b = document.createElement("button");
-      b.className = x.locked ? "light" : "red"; b.textContent = x.locked ? "Unlock" : "Lock";
-      b.onclick = () => setLock(x.id, !x.locked);
+      b.className = x.banned ? "light" : "red"; b.textContent = x.banned ? "Unban" : "Ban";
+      b.onclick = () => setLock(x.id, !x.banned);
       d.append(b);
     }
     box.append(d);
@@ -82,13 +82,13 @@ function render() {
   if (!box.children.length) box.textContent = "No accounts.";
 }
 async function setLock(id, v) {
-  const r = await sb.from("profiles").update({ locked: v }).eq("id", id);
+  const r = await sb.from("profiles").update({ banned: v }).eq("id", id);
   if (r.error) return msg(r.error.message);
   msg(""); load();
 }
 async function bulk(v) {
-  if (!confirm(v ? "Lock ALL non-admin accounts?" : "Unlock all accounts?")) return;
-  let q = sb.from("profiles").update({ locked: v }).eq("locked", !v);
+  if (!confirm(v ? "Lock ALL non-admin accounts?" : "Unban all accounts?")) return;
+  let q = sb.from("profiles").update({ banned: v }).eq("banned", !v);
   if (v) q = q.or("role.is.null,role.neq.admin");
   const r = await q;
   if (r.error) return msg(r.error.message);
@@ -103,5 +103,6 @@ $("#login").onsubmit = async e => {
   if (r.error) return msg(r.error.message);
   boot();
 };
+$("#newPin").onclick = async () => { const n = prompt("How many people can use this PIN?", "1"); if (!n) return; const r = await sb.rpc("admin_new_pin", { p_uses: Number(n) }); msg(r.error ? r.error.message : "New PIN: " + r.data); };
 boot();
 </script></body></html>
