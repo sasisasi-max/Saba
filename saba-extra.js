@@ -48,3 +48,35 @@ window.getLoc = function (b) {
   setTimeout(refresh, 1500);
   setInterval(function () { if (!D.hidden) refresh(); }, 20000);
 })();
+
+/* amSabaFix: Amharic SABA closer to English SABA */
+(function () {
+  var D = document;
+  var st = D.createElement("style");
+  st.textContent = ".amSaba{display:inline-block;margin-left:-.3em!important;margin-right:.1em;letter-spacing:0!important;white-space:nowrap}";
+  D.head.appendChild(st);
+  function fix() {
+    var root = D.querySelector(".header");
+    if (!root) return;
+    var w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) {
+      if (n.nodeValue.indexOf("ሳባ") > -1 && !(n.parentNode.classList && n.parentNode.classList.contains("amSaba"))) list.push(n);
+    }
+    list.forEach(function (t) {
+      var i = t.nodeValue.indexOf("ሳባ");
+      var mid = t.splitText(i);
+      mid.splitText(2);
+      var sp = D.createElement("span");
+      sp.className = "amSaba";
+      mid.parentNode.insertBefore(sp, mid);
+      sp.appendChild(mid);
+    });
+  }
+  function start() {
+    fix();
+    var h = D.querySelector(".header");
+    if (h && window.MutationObserver) new MutationObserver(function () { fix(); }).observe(h, { childList: true, subtree: true, characterData: true });
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
+  setTimeout(fix, 1500);
+})();
