@@ -130,6 +130,12 @@ html body .headrow{padding-top:4px!important;padding-bottom:4px!important;row-ga
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <meta name="apple-mobile-web-app-title" content="SABA">
+<style id="pro-move">
+html body .category,html body .categories>*{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;-webkit-tap-highlight-color:transparent;will-change:transform;cursor:pointer}
+@media(hover:hover){html body .category:hover,html body .categories>*:hover{transform:translateY(-5px) scale(1.035);box-shadow:0 12px 24px rgba(122,58,80,.38)}}
+html body .category:active,html body .categories>*:active{transform:scale(.95);box-shadow:0 2px 8px rgba(122,58,80,.3);transition-duration:.1s}
+@media(prefers-reduced-motion:reduce){html body .category,html body .categories>*{transition:none}html body .category:hover,html body .category:active,html body .categories>*:hover,html body .categories>*:active{transform:none}}
+</style>
 </head>
 <body>
 <div class="promo">COMPLIMENTARY DELIVERY ON SELECT ORDERS · DISCOVER YOUR SABA</div>
@@ -446,4 +452,5 @@ route();
 <script src="saba-gate.js?v=4" defer></script>
 <script src="saba-eye.js?v=1" defer></script>
 <script src="saba-back.js?v=1" defer></script>
+<script>document.addEventListener("touchstart",function(){},{passive:true});</script>
 </body></html>
