@@ -553,4 +553,11 @@ html body .hero .eyebrow{color:#d4af37!important;-webkit-text-fill-color:#d4af37
 <script>
 (function(){function g(){var h=document.querySelector(".hero h1")||document.querySelector("h1");if(!h)return;var e=h.previousElementSibling;if(!e)return;["color","-webkit-text-fill-color"].forEach(function(p){e.style.setProperty(p,"#d4af37","important")});e.style.setProperty("text-shadow","none","important");e.style.setProperty("filter","none","important");}setInterval(g,1200);document.addEventListener("DOMContentLoaded",g);})();
 </script>
+<style id="no-glow2">
+html body h1,html body h2,html body h3,html body h4,html body .hero h1,html body .hero h2,html body .hero p,html body .hero span,html body .hero .eyebrow,
+html body h1::before,html body h1::after,html body h2::before,html body h2::after,html body .hero h1::before,html body .hero h1::after{text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important;box-shadow:none!important}
+</style>
+<script>
+(function(){var Q="h1,h2,h3,h4,.hero h1,.hero h2,.hero p,.hero span,.hero .eyebrow";function f(){document.querySelectorAll(Q).forEach(function(e){var c=getComputedStyle(e);if(c.textShadow!=="none")e.style.setProperty("text-shadow","none","important");if(c.filter!=="none")e.style.setProperty("filter","none","important");if(c.webkitTextStrokeWidth&&c.webkitTextStrokeWidth!=="0px")e.style.setProperty("-webkit-text-stroke","0","important");});}setInterval(f,800);document.addEventListener("DOMContentLoaded",f);})();
+</script>
 </body></html>
