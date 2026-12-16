@@ -80,6 +80,13 @@ const SUPABASE_URL = "https://dzdrtnvxcezlauaoxpll.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aprl81kGxx0IVryG2dp4Wg_F0KZMpVP"; /* public key only, never a secret key */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function thumbs(l) {
+  var a = l && Array.isArray(l.photos) ? l.photos : [];
+  if (!a.length) return '<p class="mute">No photo</p>';
+  return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">' + a.map(function (u) {
+    return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #eadfe3"></a>';
+  }).join("") + "</div>";
+}
 let sb, tab = "payments", lf = "all";
 
 function msg(t, bad) { const m = $("#msg"); m.textContent = t || ""; m.className = bad ? "bad" : "ok"; m.hidden = !t; }
@@ -149,11 +156,13 @@ const views = {
     const { data: p, error } = await sb.from("payments").select("*").eq("status", "pending").order("created_at");
     if (error) throw error;
     const ids = [...new Set(p.map(x => x.listing_id))];
-    const L = ids.length ? (await sb.from("listings").select("id,name").in("id", ids)).data || [] : [];
+    const L = ids.length ? (await sb.from("listings").select("id,name,price,photos").in("id", ids)).data || [] : [];
     const m = Object.fromEntries(L.map(l => [l.id, l]));
     $("#list").innerHTML = p.length ? p.map(x => card(
       `<h3>${esc(m[x.listing_id] ? m[x.listing_id].name : "Listing #" + x.listing_id)}</h3>
-       <p><b>${esc(x.amount)} Birr</b> by ${esc(x.method)}</p>
+       ${thumbs(m[x.listing_id])}
+       <p>Posting price: <b>${m[x.listing_id] && m[x.listing_id].price != null ? esc(m[x.listing_id].price) + " Birr" : "No price"}</b></p>
+       <p>Listing fee paid: <b>${esc(x.amount)} Birr</b> by ${esc(x.method)}</p>
        <p>Transaction number: <code>${esc(x.txn_number)}</code></p>
        <p class="mute">Payment #${x.id}, sent ${new Date(x.created_at).toLocaleString()}</p>
        <div class="row">
