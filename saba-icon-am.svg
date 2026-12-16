@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<radialGradient id="bg" cx="28%" cy="20%" r="110%"><stop offset="0" stop-color="#f4a8c0"/><stop offset=".35" stop-color="#c9788f"/><stop offset=".7" stop-color="#7d4338"/><stop offset="1" stop-color="#3a1c16"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb3cf" stop-opacity=".75"/><stop offset="1" stop-color="#ffb3cf" stop-opacity="0"/></radialGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4f8"/><stop offset=".45" stop-color="#ffc4d8"/><stop offset="1" stop-color="#f08fb0"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<filter id="blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<ellipse cx="512" cy="520" rx="440" ry="400" fill="url(#glow)"/>
+<ellipse cx="860" cy="960" rx="420" ry="260" fill="#ff9fc0" opacity=".25" filter="url(#blur)"/>
+<ellipse cx="570" cy="850" rx="270" ry="38" fill="#2a0d08" opacity=".55" filter="url(#blur)"/>
+<g font-family="Kefa, 'Noto Sans Ethiopic', 'Abyssinica SIL', 'Nyala', sans-serif" font-weight="700" font-size="600" text-anchor="middle">
+<text x="551" y="762" fill="#481a14">ሳ</text>
+<text x="549" y="760" fill="#4b1c16">ሳ</text>
+<text x="548" y="758" fill="#4e1e18">ሳ</text>
+<text x="546" y="756" fill="#51201a">ሳ</text>
+<text x="545" y="754" fill="#54221c">ሳ</text>
+<text x="543" y="752" fill="#57241e">ሳ</text>
+<text x="542" y="750" fill="#5a2620">ሳ</text>
+<text x="540" y="748" fill="#5d2822">ሳ</text>
+<text x="539" y="746" fill="#602a24">ሳ</text>
+<text x="537" y="744" fill="#632c26">ሳ</text>
+<text x="536" y="742" fill="#662e28">ሳ</text>
+<text x="534" y="740" fill="#69302a">ሳ</text>
+<text x="533" y="738" fill="#6c322c">ሳ</text>
+<text x="531" y="736" fill="#6f342e">ሳ</text>
+<text x="530" y="734" fill="#723630">ሳ</text>
+<text x="528" y="732" fill="#753832">ሳ</text>
+<text x="527" y="730" fill="#783a34">ሳ</text>
+<text x="525" y="728" fill="#7b3c36">ሳ</text>
+<text x="524" y="726" fill="#7e3e38">ሳ</text>
+<text x="522" y="724" fill="#81403a">ሳ</text>
+<text x="521" y="722" fill="#84423c">ሳ</text>
+<text x="519" y="720" fill="#87443e">ሳ</text>
+<text x="518" y="718" fill="#8a4640">ሳ</text>
+<text x="516" y="716" fill="#8d4842">ሳ</text>
+<text x="515" y="714" fill="#904a44">ሳ</text>
+<text x="513" y="712" fill="#934c46">ሳ</text>
+<text x="512" y="710" fill="url(#face)" stroke="#fff0f5" stroke-opacity=".75" stroke-width="3">ሳ</text>
+</g>
+<ellipse cx="380" cy="120" rx="560" ry="280" fill="url(#gloss)" opacity=".3"/>
+</svg>
