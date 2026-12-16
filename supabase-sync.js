@@ -7,8 +7,8 @@ let isAdmin = false, myId = null;
 
 /* max 4 photos per post */
 document.addEventListener("change", e => {
-  if (e.target && e.target.name === "photos" && e.target.files.length > 4) {
-    toast("Maximum 4 photos per post."); e.target.value = "";
+  if (e.target && e.target.name === "photos" && e.target.files.length > 5) {
+    toast("Maximum 5 photos per post."); e.target.value = "";
   }
 });
 
@@ -144,7 +144,7 @@ async function tgGate() {
   } catch (e) { return false; }
 }
 
-/* seller: create listing (up to 4 photos), then pay */
+/* seller: create listing (up to 5 photos), then pay */
 
 async function submitListing(e) {
   e.preventDefault();
@@ -152,11 +152,11 @@ async function submitListing(e) {
   if (!user.phone) { accountModal("Add your phone number to start selling."); return; }
   if (!(await tgGate())) { toast("Verify with Telegram to sell."); return; }
   const f = new FormData(e.target), files = f.getAll("photos").filter(x => x && x.size);
-  if (!files.length || files.length > 4) { toast("Upload 1 to 4 photos."); return; }
+  if (!files.length || files.length > 5) { toast("Upload 1 to 5 photos."); return; }
   try {
     const urls = [];
     for (const file of files) {
-      const blob = await (await fetch(await shrink(file, 900))).blob();
+      const blob = await (await fetch(await shrink(file, 1600, .88))).blob();
       const path = myId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2) + ".jpg";
       const up = await sb.storage.from("listing-photos").upload(path, blob, { contentType: "image/jpeg" });
       if (up.error) throw up.error;
