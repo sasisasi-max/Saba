@@ -227,9 +227,6 @@ html body .category img[src*="traditional-cloth"]{object-fit:cover!important;obj
 html body *,html body *::before,html body *::after{text-shadow:none!important}
 html body .hero h1,html body .hero h2,html body .hero p,html body .hero span,html body .hero .eyebrow{filter:none!important}
 </style>
-<style id="logo-gap">
-html body .logo{word-spacing:-.14em!important}
-</style>
 </head>
 <body>
 <div class="promo">COMPLIMENTARY DELIVERY ON SELECT ORDERS · DISCOVER YOUR SABA</div>
@@ -585,6 +582,42 @@ html body h1::before,html body h1::after,html body h2::before,html body h2::afte
   }
   setInterval(run, 800);
   document.addEventListener("DOMContentLoaded", run);
+})();
+</script>
+<script id="logo-gap2">
+(function(){
+  function fix(){
+    var logo = document.querySelector(".logo");
+    if (!logo || logo.dataset.gapDone === "1") return;
+    var w = document.createTreeWalker(logo, NodeFilter.SHOW_TEXT), n, am = null;
+    while ((n = w.nextNode())) { if (n.nodeValue.indexOf("ሳባ") > -1) { am = n; break; } }
+    if (!am) return;
+    var t = am.nodeValue, i = t.indexOf("ሳባ"), r = document.createRange(), L, R = null;
+    r.setStart(am, i); r.setEnd(am, i + 1); L = r.getBoundingClientRect().left;
+    var j = i - 1; while (j >= 0 && /\s/.test(t[j])) j--;
+    if (j >= 0) {
+      r.setStart(am, j); r.setEnd(am, j + 1); R = r.getBoundingClientRect().right;
+      var sp = i - 1 - j, gap = L - R;
+      if (sp > 0 && gap > 2) { logo.style.setProperty("word-spacing", (-(gap / 2) / sp) + "px", "important"); logo.dataset.gapDone = "1"; }
+      return;
+    }
+    var pv = null, w2 = document.createTreeWalker(logo, NodeFilter.SHOW_TEXT), m;
+    while ((m = w2.nextNode())) { if (m === am) break; if (m.nodeValue.trim()) pv = m; }
+    if (!pv) return;
+    var k = pv.nodeValue.length - 1; while (k >= 0 && /\s/.test(pv.nodeValue[k])) k--;
+    if (k < 0) return;
+    r.setStart(pv, k); r.setEnd(pv, k + 1); R = r.getBoundingClientRect().right;
+    var g2 = L - R;
+    if (g2 > 2) {
+      var sp2 = document.createElement("span");
+      sp2.style.marginLeft = (-(g2 / 2)) + "px";
+      am.parentNode.insertBefore(sp2, am); sp2.appendChild(am);
+      logo.dataset.gapDone = "1";
+    }
+  }
+  try { document.fonts.ready.then(fix); } catch (e) {}
+  setTimeout(fix, 600); setTimeout(fix, 2000);
+  setInterval(fix, 2500);
 })();
 </script>
 </body></html>
