@@ -1,10 +1,6 @@
-name: Build SABA APK
+name: Build Saba APK
 on:
   workflow_dispatch:
-  push:
-    paths: [".github/workflows/apk.yml"]
-permissions:
-  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -17,82 +13,31 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Make icon
+      - name: Collect app files
         run: |
-          set -e
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq imagemagick fonts-noto-core
-          mkdir -p /tmp/icons
-          F=$(fc-list | grep -i "NotoSansEthiopic" | head -1 | cut -d: -f1)
-          [ -n "$F" ] || F=$(fc-list ":lang=am" file | head -1 | cut -d: -f1)
-          echo "font: $F"
-          [ -n "$F" ] || { echo "no Ethiopic font found"; exit 1; }
-          T="$(printf '\xe1\x88\xb3\xe1\x89\xa3')"
-          convert -size 512x512 xc:"#7a3a50" -font "$F" -fill "#fff4e6" -gravity center -pointsize 230 -annotate +0+0 "$T" /tmp/icons/icon-512.png
-          convert /tmp/icons/icon-512.png -resize 192x192 /tmp/icons/icon-192.png
-          convert /tmp/icons/icon-512.png -resize 180x180 /tmp/icons/icon-180.png
-          convert /tmp/icons/icon-512.png -resize 32x32 /tmp/icons/icon-32.png
-          identify /tmp/icons/icon-512.png
-      - name: Build APK
+          mkdir -p build-app/www
+          cp index.html build-app/www/
+          cp manifest.webmanifest build-app/www/ || true
+          cp *.png build-app/www/ || true
+          for f in *.js; do [ "$f" = "push-schema.js" ] || cp "$f" build-app/www/; done
+          cp -r assets build-app/www/ || true
+      - name: Create Android project
+        working-directory: build-app
         run: |
-          set -e
-          W="$GITHUB_WORKSPACE"
-          mkdir -p /tmp/app/www && cd /tmp/app
-          echo '<!doctype html><meta charset="utf-8"><title>SABA</title><body style="background:#000;color:#fff;font:16px sans-serif;text-align:center;padding:40px">SABA</body>' > www/index.html
-          npm init -y >/dev/null
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 >/dev/null
-          cat > capacitor.config.json <<'CFG'
-          {
-            "appId": "com.saba.app",
-            "appName": "SABA",
-            "webDir": "www",
-            "backgroundColor": "#000000",
-            "server": {
-              "url": "https://sasisasi-max.github.io/Saba/",
-              "cleartext": false,
-              "allowNavigation": ["sasisasi-max.github.io", "*.supabase.co"]
-            }
-          }
-          CFG
+          npm init -y
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          echo '{"appId":"com.sasi.saba","appName":"SABA","webDir":"www","server":{"androidScheme":"https"}}' > capacitor.config.json
           npx cap add android
-          R=android/app/src/main/res
-          convert /tmp/icons/icon-512.png -resize 70% -background "#7a3a50" -gravity center -extent 512x512 /tmp/fg.png
-          for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
-            IFS=: read n a f <<< "$d"
-            mkdir -p $R/mipmap-$n
-            convert /tmp/icons/icon-512.png -resize ${a}x${a} $R/mipmap-$n/ic_launcher.png
-            cp $R/mipmap-$n/ic_launcher.png $R/mipmap-$n/ic_launcher_round.png
-            convert /tmp/fg.png -resize ${f}x${f} $R/mipmap-$n/saba_fg.png
-          done
-          mkdir -p $R/mipmap-anydpi-v26 $R/values
-          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="saba_bg">#7a3a50</color></resources>\n' > $R/values/saba_icon.xml
-          cat > $R/mipmap-anydpi-v26/ic_launcher.xml <<'XML'
-          <?xml version="1.0" encoding="utf-8"?>
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-            <background android:drawable="@color/saba_bg"/>
-            <foreground android:drawable="@mipmap/saba_fg"/>
-          </adaptive-icon>
-          XML
-          cp $R/mipmap-anydpi-v26/ic_launcher.xml $R/mipmap-anydpi-v26/ic_launcher_round.xml
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
-          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk "$W/SABA.apk"
+          RES=android/app/src/main/res
+          rm -rf $RES/mipmap-anydpi-v26
+          for d in $RES/mipmap-*; do for n in ic_launcher ic_launcher_round ic_launcher_foreground; do cp ../icon-512.png $d/$n.png; done; done
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />#' $M
+          npx cap sync android
+      - name: Build APK
+        working-directory: build-app/android
+        run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: SABA-apk
-          path: SABA.apk
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release delete apk-latest -y --cleanup-tag || true
-          gh release create apk-latest SABA.apk --title "SABA APK" --notes "Latest Android build" --target ${{ github.sha }}
-      - name: Save fixed website icons
-        run: |
-          cp /tmp/icons/icon-*.png .
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add icon-512.png icon-192.png icon-180.png icon-32.png
-          git commit -m "Fix SABA icons" || exit 0
-          git pull --rebase origin main || true
-          git push origin HEAD:main || true
+          name: saba-debug-apk
+          path: build-app/android/app/build/outputs/apk/debug/app-debug.apk
