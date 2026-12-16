@@ -145,10 +145,10 @@
         s.appendChild(fab);
       }
       var h = i.offsetHeight || 40;
-      Object.assign(st, { position: "static", left: "", bottom: "", zIndex: "", flex: "none", height: h + "px", padding: "0 14px", border: "1px solid #7a3a50", borderRadius: Math.round(h / 2) + "px", background: "#fff", color: "#7a3a50", font: "600 13px system-ui", cursor: "pointer", whiteSpace: "nowrap" });
+      Object.assign(st, { position: "static", left: "", bottom: "", zIndex: "", flex: "none", height: h + "px", padding: "0 14px", border: "1px solid #e8a3b8", borderRadius: Math.round(h / 2) + "px", background: "#f4c2d0", color: "#5a2338", font: "600 13px system-ui", cursor: "pointer", whiteSpace: "nowrap" });
     } else {
       if (fab.parentNode !== D.body) D.body.appendChild(fab);
-      Object.assign(st, { position: "fixed", left: "14px", bottom: "14px", zIndex: "9000", height: "", padding: "10px 16px", border: "1px solid #7a3a50", borderRadius: "22px", background: "#fff", color: "#7a3a50", font: "600 14px system-ui", cursor: "pointer", flex: "none" });
+      Object.assign(st, { position: "fixed", left: "14px", bottom: "14px", zIndex: "9000", height: "", padding: "10px 16px", border: "1px solid #e8a3b8", borderRadius: "22px", background: "#f4c2d0", color: "#5a2338", font: "600 14px system-ui", cursor: "pointer", flex: "none" });
     }
   }
   async function badge() {
