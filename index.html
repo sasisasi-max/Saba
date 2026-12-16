@@ -228,6 +228,12 @@ html body .hero h1,html body .hero h2,html body .hero p,html body .hero span,htm
 </style>
 <style id="hide-fix">[hidden]{display:none!important}</style>
 <style id="hero-face">img[src*="assets/hero.jpg"]{object-fit:cover;object-position:55% 20%}</style>
+<style id="card-seller">
+.card-seller{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 6px;font-size:12px;min-width:0}
+.card-seller span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .card-seller img,html body .card-seller b{width:26px!important;height:26px!important;min-width:26px;border-radius:50%;object-fit:cover;flex:none}
+.card-seller b{display:flex;align-items:center;justify-content:center;background:#f4c2d0;color:#5a2338}
+</style>
 </head>
 <body>
 <div class="promo">COMPLIMENTARY DELIVERY ON SELECT ORDERS · DISCOVER YOUR SABA</div>
@@ -432,7 +438,7 @@ function save0(){localStorage.setItem("sabaPayments",JSON.stringify(payments));l
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2300)}
 function setActiveNav(c){document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.cat===c));}
 function setCategory(c){activeCat=c;onlyWish=false;$("filter").value=c;setActiveNav(c);$("heading").textContent=c==="All"?"The SABA collection":(c==="Hair"?"Human Hair":c==="Traditional"?"Traditional Cloth":c);render();$("shop").scrollIntoView({behavior:"smooth"});}
-const cardHTML=p=>`<article class="product"><div class="product-photo"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><button class="heart" aria-label="Wishlist" onclick="toggleWish(${p.id})">${wish.includes(p.id)?"♥":"♡"}</button>${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><div class="pinfo"><small>${p.cat}</small><h3>${esc(p.name)}</h3><span class="price">${money(p.price)}</span><button class="btn light" style="width:100%;margin-top:12px" onclick="showDetail(${p.id})">View details</button></div></article>`;
+const cardHTML=p=>`<article class="product"><div class="product-photo"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><button class="heart" aria-label="Wishlist" onclick="toggleWish(${p.id})">${wish.includes(p.id)?"♥":"♡"}</button>${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><div class="pinfo"><small>${p.cat}</small><h3>${esc(p.name)}</h3>${p.owner?`<div class="card-seller">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:`<b>${esc(String(p.seller||"S").charAt(0).toUpperCase())}</b>`}<span>${esc(p.seller||"Seller")}</span></div>`:""}<span class="price">${money(p.price)}</span><button class="btn light" style="width:100%;margin-top:12px" onclick="showDetail(${p.id})">View details</button></div></article>`;
 function render(){
  expireSellerListings();
  let q=$("search").value.toLowerCase(),f=$("filter").value,sort=$("sort").value;
