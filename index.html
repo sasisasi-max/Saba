@@ -563,21 +563,28 @@ html body h1::before,html body h1::after,html body h2::before,html body h2::afte
 <script>
 (function(){var Q="h1,h2,h3,h4,.hero h1,.hero h2,.hero p,.hero span,.hero .eyebrow";function f(){document.querySelectorAll(Q).forEach(function(e){var c=getComputedStyle(e);if(c.textShadow!=="none")e.style.setProperty("text-shadow","none","important");if(c.filter!=="none")e.style.setProperty("filter","none","important");if(c.webkitTextStrokeWidth&&c.webkitTextStrokeWidth!=="0px")e.style.setProperty("-webkit-text-stroke","0","important");});}setInterval(f,800);document.addEventListener("DOMContentLoaded",f);})();
 </script>
-<script id="gold-habits">
+<script id="gold-habits2">
 (function(){
-  var K = "የዕለት ተዕለት";
-  function gold(){
-    document.querySelectorAll("body *").forEach(function(e){
-      if (e.children.length > 0 || e.tagName === "SCRIPT" || e.tagName === "STYLE") return;
-      if ((e.textContent || "").indexOf(K) < 0) return;
-      ["color","-webkit-text-fill-color"].forEach(function(p){ e.style.setProperty(p, "#d4af37", "important"); });
-      e.style.setProperty("text-shadow", "none", "important");
-      e.style.setProperty("filter", "none", "important");
-      e.style.setProperty("background-image", "none", "important");
-    });
+  var KS = ["ልማዶች", "ተዕለት", "የዕለት"];
+  function paint(e){
+    ["color","-webkit-text-fill-color"].forEach(function(p){ e.style.setProperty(p, "#d4af37", "important"); });
+    ["text-shadow","filter","background-image"].forEach(function(p){ e.style.setProperty(p, "none", "important"); });
   }
-  setInterval(gold, 1000);
-  document.addEventListener("DOMContentLoaded", gold);
+  function run(){
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.nodeValue || "";
+      if (!KS.some(function(k){ return t.indexOf(k) > -1; })) continue;
+      var e = n.parentElement;
+      if (!e || /SCRIPT|STYLE/.test(e.tagName)) continue;
+      paint(e);
+      e.querySelectorAll("*").forEach(paint);
+      var p = e.parentElement;
+      if (p && p !== document.body && (p.textContent || "").length < 60) { paint(p); p.querySelectorAll("*").forEach(paint); }
+    }
+  }
+  setInterval(run, 800);
+  document.addEventListener("DOMContentLoaded", run);
 })();
 </script>
 </body></html>
