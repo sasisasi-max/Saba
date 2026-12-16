@@ -1,6 +1,6 @@
 /* Traditional clothing category picture */
 (function () {
-  var URL = "assets/traditional.jpg?v=1797414382";
+  var URL = "assets/traditional.jpg?v=1797415899";
   function paint() {
     document.querySelectorAll(".category").forEach(function (c) {
       if (!/traditional/i.test(c.outerHTML || "")) return;
