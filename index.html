@@ -511,7 +511,7 @@ $("search").oninput=render;$("sort").onchange=render;$("filter").onchange=()=>{a
 $("cartBtn").onclick=openDrawer;$("closeDrawer").onclick=closeDrawer;$("overlay").onclick=closeDrawer;$("accountBtn").onclick=()=>accountModal();$("wishBtn").onclick=()=>{onlyWish=!onlyWish;activeCat="All";$("filter").value="All";$("heading").textContent=onlyWish?"Your wishlist":"The SABA collection";render();$("shop").scrollIntoView({behavior:"smooth"});};
 $("language").value=localStorage.getItem("sabaLanguage")||"am";$("language").onchange=e=>applyLanguage(e.target.value);
 $("themeBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("sabaTheme",document.body.classList.contains("dark")?"dark":"light");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾";};
-if(localStorage.getItem("sabaTheme")==="dark"){document.body.classList.add("dark");$("themeBtn").textContent="☀";}
+if(localStorage.getItem("sabaTheme")!=="light"){document.body.classList.add("dark");$("themeBtn").textContent="☀";}
 applyLanguage($("language").value);document.querySelector('#nav a[data-key="discover"]').classList.add("active");
 $("closeModal").onclick=closeModal;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal();};$("hideDash").onclick=()=>$("dashboard").classList.remove("show");
 document.querySelector(".dashnav").onclick=e=>{let b=e.target.closest("[data-panel]");if(b)dash(b.dataset.panel);};
