@@ -1,0 +1,30 @@
+name: Build Saba iOS
+on:
+  workflow_dispatch:
+jobs:
+  ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Create iOS project and build
+        run: |
+          mkdir -p build-app/www
+          cp index.html manifest.webmanifest *.png build-app/www/
+          for f in *.js; do [ "$f" = "push-schema.js" ] || cp "$f" build-app/www/; done
+          cp -r assets build-app/www/ || true
+          cd build-app
+          npm init -y
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
+          echo '{"appId":"com.sasi.saba","appName":"SABA","webDir":"www"}' > capacitor.config.json
+          npx cap add ios
+          P=ios/App/App/Info.plist
+          for k in NSCameraUsageDescription NSPhotoLibraryUsageDescription NSLocationWhenInUseUsageDescription; do
+            /usr/libexec/PlistBuddy -c "Add :$k string SABA uses this for your photos and shop location." $P
+          done
+          sips -z 1024 1024 ../icon-512.png --out "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+          npx cap sync ios
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
